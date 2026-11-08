@@ -50,9 +50,11 @@ Thumbnails and case-study images are real screenshots of each live site (`public
 ## Tests
 
 ```bash
-npm run build && npm run test:e2e   # Playwright: every page in both languages, navigation, freezes, forms
+npm run build && npm run test:e2e   # Playwright: every page in both languages, navigation, forms, freeze budgets
 E2E_BASE_URL=https://elevated-tech.vercel.app npm run test:e2e   # against a deployment
 ```
+
+Functional tests (`tests/e2e/site.spec.ts`) run in parallel. The freeze budgets (`tests/e2e/perf.spec.ts`: no main-thread block over 250 ms while scrolling or 800 ms while starting up, and none during hero slide changes) run afterwards in their own `perf` project, one at a time, so parallel browsers don't skew the timings.
 
 ## How it works
 

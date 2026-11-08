@@ -20,8 +20,21 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } }, grepInvert: /@mobile/ },
-    { name: "mobile", use: { ...devices["Pixel 7"] }, grep: /@mobile/ },
+    {
+      name: "desktop",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
+      grepInvert: /@mobile/,
+      testIgnore: /perf\.spec\.ts/,
+    },
+    { name: "mobile", use: { ...devices["Pixel 7"] }, grep: /@mobile/, testIgnore: /perf\.spec\.ts/ },
+    // Freeze budgets: alone and one at a time, once the functional tests have finished.
+    {
+      name: "perf",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
+      testMatch: /perf\.spec\.ts/,
+      dependencies: ["desktop", "mobile"],
+      workers: 1,
+    },
   ],
   webServer: external
     ? undefined
