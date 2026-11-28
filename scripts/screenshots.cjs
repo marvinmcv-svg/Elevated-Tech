@@ -15,7 +15,9 @@ const { chromium } = require("playwright");
 const sharp = require("sharp");
 
 const root = path.join(__dirname, "..");
-const src = fs.readFileSync(path.join(root, "src/content/portfolio.ts"), "utf8");
+const src = ["src/content/portfolio.ts", "src/content/portfolio-recent.ts"]
+  .map((f) => fs.readFileSync(path.join(root, f), "utf8"))
+  .join("\n");
 const all = [...src.matchAll(/key: "([^"]+)",\s*name: "[^"]+",\s*url: "([^"]+)"/g)].map((m) => ({ key: m[1], url: m[2] }));
 const only = process.argv.slice(2);
 const list = only.length ? all.filter((p) => only.includes(p.key)) : all;

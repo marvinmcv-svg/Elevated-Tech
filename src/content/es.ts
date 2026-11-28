@@ -2,6 +2,7 @@
  * Spanish copy (default language). Written natively for a Bolivian audience — not a translation.
  * Keep the shape identical to en.ts (the Dictionary type enforces it).
  */
+import { projects } from "./portfolio";
 export const es = {
   meta: {
     title: "Elevated Tech | Webs, agentes de IA y sistemas a medida en Bolivia",
@@ -83,7 +84,7 @@ export const es = {
   },
   stats: [
     { value: 3, suffix: "", label: "ciudades de Bolivia donde ya trabajamos" },
-    { value: 17, suffix: "", label: "proyectos en vivo que puedes visitar" },
+    { value: projects.length, suffix: "", label: "proyectos en vivo que puedes visitar" },
     { value: 6, prefix: "2–", suffix: " sem", label: "tiempo típico de entrega" },
     { value: 100, suffix: "%", label: "del código y diseño es tuyo" },
   ],

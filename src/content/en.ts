@@ -1,3 +1,4 @@
+import { projects } from "./portfolio";
 import type { Dictionary } from "./es";
 
 /** English copy. Same structure as es.ts. */
@@ -82,7 +83,7 @@ export const en: Dictionary = {
   },
   stats: [
     { value: 3, suffix: "", label: "Bolivian cities we already serve" },
-    { value: 17, suffix: "", label: "live projects you can visit" },
+    { value: projects.length, suffix: "", label: "live projects you can visit" },
     { value: 6, prefix: "2–", suffix: " wks", label: "typical delivery time" },
     { value: 100, suffix: "%", label: "of the code and design is yours" },
   ],

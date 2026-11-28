@@ -998,6 +998,12 @@ export const serviceUi: Record<
     otherServices: string;
     before: string;
     after: string;
+    /** Service film section + home cards. */
+    filmEyebrow: string;
+    filmTitle: string;
+    filmBody: string;
+    proofLabel: string;
+    watch: string;
   }
 > = {
   es: {
@@ -1011,6 +1017,11 @@ export const serviceUi: Record<
     otherServices: "Otros servicios",
     before: "Antes",
     after: "Con Elevated Tech",
+    filmEyebrow: "Mira cómo funciona · 25 s",
+    filmTitle: "No te lo contamos. Te lo mostramos.",
+    filmBody: "Así funciona, paso a paso, en proyectos que ya están en vivo. Toca un capítulo para saltar a esa parte.",
+    proofLabel: "En vivo en",
+    watch: "Mira cómo funciona",
   },
   en: {
     viewService: "View service",
@@ -1023,5 +1034,10 @@ export const serviceUi: Record<
     otherServices: "Other services",
     before: "Before",
     after: "With Elevated Tech",
+    filmEyebrow: "See how it works · 25 s",
+    filmTitle: "We won't tell you. We'll show you.",
+    filmBody: "Here's how it works, step by step, in projects that are already live. Tap a chapter to jump to it.",
+    proofLabel: "Live at",
+    watch: "See how it works",
   },
 };

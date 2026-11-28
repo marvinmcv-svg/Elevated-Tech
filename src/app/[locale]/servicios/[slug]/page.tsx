@@ -17,6 +17,8 @@ import { SplitText } from "@/components/ui/SplitText";
 import { ArrowRight, ArrowUpRight, Check, Plus, ServiceIcon, WhatsApp } from "@/components/ui/Icons";
 import { buttonClasses, cn } from "@/lib/ui";
 import Link from "next/link";
+import { ServiceFilm } from "@/components/films/ServiceFilm";
+import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
 
 export const dynamicParams = false;
 
@@ -100,6 +102,9 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
                   {ui.whatsapp}
                 </WhatsAppLink>
               </div>
+              <div data-reveal>
+                <LeadMagnetTrigger locale={locale} location={`service-${service.key}-hero`} variant="inline" className="mt-6" />
+              </div>
             </div>
 
             {/* Visual: icon + outcome + who it's for */}
@@ -122,6 +127,17 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
                 </div>
               </div>
             </aside>
+          </div>
+        </section>
+
+        {/* ───────────── Film: the procedure, shown in our live products ───────────── */}
+        <section id="como-funciona" className="on-dark relative overflow-hidden bg-night py-20 text-white sm:py-28">
+          <div aria-hidden="true" className="absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent_80%)]" />
+          <div className="container-x relative">
+            <SectionHeader dark eyebrow={ui.filmEyebrow} title={ui.filmTitle} body={ui.filmBody} />
+            <div data-reveal className="mx-auto mt-12 max-w-5xl">
+              <ServiceFilm kind={service.key} locale={locale} labels={{ play: t.film.play, pause: t.film.pause, chapters: t.film.chapters }} />
+            </div>
           </div>
         </section>
 

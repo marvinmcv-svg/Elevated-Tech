@@ -7,6 +7,7 @@
  */
 
 import shots from "./screenshots.json";
+import { recentProjects } from "./portfolio-recent";
 
 type T = { es: string; en: string };
 
@@ -51,7 +52,8 @@ export const categories: Record<Category | "all", T> = {
   portfolios: { es: "Portafolios", en: "Portfolios" },
 };
 
-export const projects: Project[] = [
+/** Projects from the first portfolio pass. Newer ones live in portfolio-recent.ts. */
+const coreProjects: Project[] = [
   {
     key: "restobar-os",
     name: "RestoBar OS",
@@ -266,7 +268,7 @@ export const projects: Project[] = [
   {
     key: "sccs-website",
     name: "Santa Cruz Cooperative School",
-    url: "https://sccs-website-eight.vercel.app/",
+    url: "https://sccs-new.vercel.app/",
     embed: true,
     category: "schools",
     type: { es: "Web de colegio", en: "School website" },
@@ -567,6 +569,9 @@ export const projects: Project[] = [
     },
   },
 ];
+
+/** Every project, newest work right after the flagship (RestoBar OS). */
+export const projects: Project[] = [coreProjects[0], ...recentProjects, ...coreProjects.slice(1)];
 
 export const projectByKey = (key: string) => projects.find((p) => p.key === key);
 

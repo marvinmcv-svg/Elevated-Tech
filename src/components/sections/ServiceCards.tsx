@@ -27,7 +27,7 @@ const TINT: Record<string, string> = {
  *  - each card has its own animated scene (ServiceVisuals), running only while on screen
  * With prefers-reduced-motion there is no tilt and no entrance motion.
  */
-export function ServiceCards({ locale }: { locale: Locale }) {
+export function ServiceCards({ locale, proof = {} }: { locale: Locale; proof?: Record<string, string[]> }) {
   const grid = useRef<HTMLUListElement>(null);
   const ui = serviceUi[locale];
 
@@ -102,7 +102,7 @@ export function ServiceCards({ locale }: { locale: Locale }) {
         return (
           <li key={s.key} className={cn("svc-card", big && "sm:col-span-2")} style={{ "--i": i, "--tint": TINT[s.key] } as React.CSSProperties}>
             <a
-              href={`/${locale}/servicios/${s.slug}`}
+              href={`/${locale}/servicios/${s.slug}#como-funciona`}
               className="svc-inner group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[#0b140f] outline-none ring-1 ring-inset ring-white/10"
             >
               <span aria-hidden="true" className="svc-border" />
@@ -136,12 +136,25 @@ export function ServiceCards({ locale }: { locale: Locale }) {
                     {c.cost}
                   </span>
                 </p>
-                <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-                  <span className="rounded-full bg-brand/10 px-3 py-1 text-[13px] font-medium text-brand ring-1 ring-inset ring-brand/25">{c.outcome}</span>
+                {proof[s.key]?.length > 0 && (
+                  <p className="mt-4 flex flex-wrap items-center gap-1.5 text-[12.5px] text-white/55">
+                    <span className="relative mr-0.5 flex size-2">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
+                      <span className="relative inline-flex size-2 rounded-full bg-brand" />
+                    </span>
+                    <span className="font-medium text-white/70">{ui.proofLabel}:</span>
+                    {proof[s.key].slice(0, big ? 3 : 2).map((n) => (
+                      <span key={n} className="rounded-full bg-white/[0.06] px-2 py-0.5 text-white/75 ring-1 ring-inset ring-white/10">{n}</span>
+                    ))}
+                    {proof[s.key].length > (big ? 3 : 2) && <span className="text-white/45">+{proof[s.key].length - (big ? 3 : 2)}</span>}
+                  </p>
+                )}
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-3 pt-6">
+                  <span className="whitespace-nowrap rounded-full bg-brand/10 px-3 py-1 text-[13px] font-medium text-brand ring-1 ring-inset ring-brand/25">{c.outcome}</span>
                   <span className="relative shrink-0 overflow-hidden whitespace-nowrap text-sm font-medium text-white/80">
-                    <span className="block transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-full">{ui.viewService}</span>
+                    <span className="block transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-full">▶ {ui.watch}</span>
                     <span aria-hidden="true" className="absolute inset-0 block translate-y-full text-brand transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:translate-y-0">
-                      {ui.viewService}
+                      ▶ {ui.watch}
                     </span>
                   </span>
                 </div>

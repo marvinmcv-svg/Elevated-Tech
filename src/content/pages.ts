@@ -1,5 +1,8 @@
 import type { Locale } from "@/lib/i18n";
 import type { Service } from "./services";
+import { projects } from "./portfolio";
+
+const N = projects.length;
 
 /**
  * Copy for the site's inner pages (services index, projects, case studies, about, contact,
@@ -59,7 +62,7 @@ export const pages: Record<Locale, PagesCopy> = {
       workEyebrow: "Trabajo reciente",
       workTitle: "Proyectos reales, funcionando hoy.",
       workBody: "Cada caso es una web, app o sistema en vivo. Entra, mira cómo lo resolvimos y pruébalo tú mismo.",
-      workCta: "Ver los 17 proyectos",
+      workCta: `Ver los ${N} proyectos`,
       industriesEyebrow: "Soluciones por industria",
       industriesTitle: "Lo conocemos desde adentro.",
       industries: [
@@ -93,7 +96,7 @@ export const pages: Record<Locale, PagesCopy> = {
       meta: {
         title: "Proyectos y casos de éxito | Elevated Tech",
         description:
-          "17 proyectos en vivo: webs, apps y sistemas para colegios, restaurantes, marcas y personas en Bolivia. Mira el problema, la solución y pruébalos en vivo.",
+          `${N} proyectos en vivo: webs, apps y sistemas para colegios, restaurantes, marcas y personas en Bolivia. Mira el problema, la solución y pruébalos en vivo.`,
       },
     },
     caseStudy: {
@@ -166,7 +169,7 @@ export const pages: Record<Locale, PagesCopy> = {
       workEyebrow: "Recent work",
       workTitle: "Real projects, working today.",
       workBody: "Every case is a live website, app or system. Go in, see how we solved it and try it yourself.",
-      workCta: "See all 17 projects",
+      workCta: `See all ${N} projects`,
       industriesEyebrow: "Solutions by industry",
       industriesTitle: "We know it from the inside.",
       industries: [
@@ -200,7 +203,7 @@ export const pages: Record<Locale, PagesCopy> = {
       meta: {
         title: "Projects and case studies | Elevated Tech",
         description:
-          "17 live projects: websites, apps and systems for schools, restaurants, brands and people in Bolivia. See the problem, the solution and try them live.",
+          `${N} live projects: websites, apps and systems for schools, restaurants, brands and people in Bolivia. See the problem, the solution and try them live.`,
       },
     },
     caseStudy: {
@@ -274,12 +277,12 @@ export const pages: Record<Locale, PagesCopy> = {
  * Order matters: the first ones are the strongest examples.
  */
 export const serviceCases: Record<Service["key"], string[]> = {
-  web: ["don-corte-fino", "haras-la-alhambra", "fogo-de-chao", "sccs-website", "acs-calvert", "helibol"],
-  ai: ["spc", "helibol", "haras-la-alhambra"],
-  automation: ["restobar-os", "spc", "don-corte-fino", "sccs-store"],
-  apps: ["firu-walk", "bloom", "fuerzaflow", "sccs-sis"],
-  systems: ["restobar-os", "sccs-sis", "sccs-student-os", "sccs-store"],
-  ux: ["sccs-student-os", "firu-walk", "restobar-os", "bloom"],
+  web: ["caudilla", "ugos-pizza", "iri-cookies", "sarumadi", "bencar", "don-corte-fino", "haras-la-alhambra", "fogo-de-chao", "sccs-website", "acs-calvert", "helibol"],
+  ai: ["tinto", "caudilla", "jardin-de-asia", "pollos-campeon", "bolivia-fitness", "chalet-la-suisse", "rosario-travel", "spc", "helibol", "haras-la-alhambra"],
+  automation: ["restobar-os", "ugos-pizza", "zapi-piza", "iri-cookies", "wistupiku", "spc", "don-corte-fino", "sccs-store"],
+  apps: ["firu-walk", "sccs-store", "bloom", "fuerzaflow", "sccs-sis"],
+  systems: ["restobar-os", "sccs-sis", "sccs-student-os", "macororo", "sccs-store"],
+  ux: ["macororo", "sccs-student-os", "firu-walk", "restobar-os", "bencar", "bloom"],
   content: ["fogo-de-chao", "fabrizio-19", "haras-la-alhambra", "fabrizio"],
   social: ["iker-torrico", "fabrizio-19", "fabrizio"],
 };

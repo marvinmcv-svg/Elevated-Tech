@@ -12,6 +12,7 @@ on:
   push:
     paths:
       - "src/content/portfolio.ts"
+      - "src/content/portfolio-recent.ts"
       - "scripts/screenshots.cjs"
       - ".github/workflows/screenshots.yml"
 
