@@ -37,4 +37,13 @@ export const events = {
   projectVisit: "project_visit",
   projectFilter: "project_filter",
   filmPlay: "film_play",
+  // Lead funnel (leak calculator)
+  funnelTriggerClick: "funnel_trigger_click",
+  funnelStart: "funnel_start",
+  funnelStep: "funnel_step",
+  funnelEstimate: "funnel_estimate",
+  funnelUnlock: "funnel_unlock",
+  funnelBridgeClick: "funnel_bridge_click",
+  funnelPopupShow: "funnel_popup_show",
+  funnelPopupDismiss: "funnel_popup_dismiss",
 } as const;

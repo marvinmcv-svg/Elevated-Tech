@@ -7,6 +7,8 @@ import { Logo } from "@/components/ui/Logo";
 import { TodoBadge } from "@/components/ui/Placeholder";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { Mail, Pin, WhatsApp } from "@/components/ui/Icons";
+import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
+import { funnelCopy } from "@/features/lead-funnel/copy";
 
 export function Footer({ locale, copy, nav }: { locale: Locale; copy: Dictionary["footer"]; nav: Dictionary["nav"] }) {
   const year = new Date().getFullYear();
@@ -41,6 +43,11 @@ export function Footer({ locale, copy, nav }: { locale: Locale; copy: Dictionary
                   <Link href={`${home}${i.href}`} className="text-white/75 transition-colors hover:text-brand">{i.label}</Link>
                 </li>
               ))}
+              <li>
+                <LeadMagnetTrigger locale={locale} location="footer" variant="link" className="font-medium text-brand transition-colors hover:text-white">
+                  {funnelCopy[locale].trigger.footer}
+                </LeadMagnetTrigger>
+              </li>
             </ul>
           </nav>
           <div>

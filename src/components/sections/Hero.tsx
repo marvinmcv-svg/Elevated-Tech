@@ -9,6 +9,8 @@ import { LeadButton } from "@/components/ui/LeadButton";
 import { Pause, Play } from "@/components/ui/Icons";
 import { events, track } from "@/lib/analytics";
 import { buttonClasses, cn } from "@/lib/ui";
+import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
+import { funnelCopy } from "@/features/lead-funnel/copy";
 
 const DURATION = 7500;
 /** Which lead-form "need" each slide's CTA pre-selects (index into contact.form.needs). */
@@ -135,7 +137,17 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
                     {s.secondary.label}
                   </Link>
                 </div>
-                <ul data-stagger style={{ "--i": 5 } as React.CSSProperties} className="mt-8 flex flex-wrap gap-2 [@media(max-height:760px)]:hidden" aria-label={s.eyebrow}>
+                <p data-stagger style={{ "--i": 5 } as React.CSSProperties} className="mt-5">
+                  <LeadMagnetTrigger
+                    locale={locale}
+                    location={`hero-${i + 1}`}
+                    variant="link"
+                    className="text-[15px] font-medium text-ink-soft underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-ink"
+                  >
+                    {funnelCopy[locale].trigger.heroLink} →
+                  </LeadMagnetTrigger>
+                </p>
+                <ul data-stagger style={{ "--i": 6 } as React.CSSProperties} className="mt-6 flex flex-wrap gap-2 [@media(max-height:760px)]:hidden" aria-label={s.eyebrow}>
                   {s.chips.map((c) => (
                     <li key={c} className="rounded-full bg-mist px-3 py-1.5 font-mono text-[11.5px] uppercase tracking-wider text-ink-soft">
                       {c}

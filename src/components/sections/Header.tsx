@@ -13,6 +13,9 @@ import { Logo } from "@/components/ui/Logo";
 import { LeadButton } from "@/components/ui/LeadButton";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { Close, Menu, WhatsApp } from "@/components/ui/Icons";
+import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
+import { funnelCopy } from "@/features/lead-funnel/copy";
+import { FUNNEL_PATH } from "@/features/lead-funnel/funnel.config";
 
 export function Header({
   locale,
@@ -110,6 +113,20 @@ export function Header({
         </nav>
 
         <div className="flex items-center gap-2">
+          <span className="hidden xl:block">
+            <LeadMagnetTrigger
+              locale={locale}
+              location="header"
+              variant="link"
+              className={cn(
+                "inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium ring-1 ring-inset transition",
+                isActive(FUNNEL_PATH) ? "bg-brand-50 text-brand-ink ring-brand-ink/40" : "text-ink ring-line hover:ring-ink/30",
+              )}
+            >
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
+              {funnelCopy[locale].trigger.nav}
+            </LeadMagnetTrigger>
+          </span>
           <span className="hidden sm:block">
             <LangToggle />
           </span>
@@ -160,6 +177,16 @@ export function Header({
               </li>
             ))}
           </ul>
+          <LeadMagnetTrigger
+            locale={locale}
+            location="mobile-menu"
+            variant="link"
+            onClick={() => setOpen(false)}
+            className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-night p-4 text-[15px] font-medium text-white"
+          >
+            <span>{funnelCopy[locale].trigger.navMobile}</span>
+            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-ink">→</span>
+          </LeadMagnetTrigger>
           <div className="mt-auto flex flex-col gap-3 pt-8">
             <LeadButton location="mobile-menu" size="lg" className="w-full" magnetic={false} onClick={() => setOpen(false)}>
               {nav.cta}

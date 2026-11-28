@@ -4,6 +4,7 @@ import { LeadButton } from "@/components/ui/LeadButton";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { WhatsApp } from "@/components/ui/Icons";
 import { buttonClasses } from "@/lib/ui";
+import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
 
 /** Green closing call-to-action used at the bottom of inner pages. */
 export function CtaBand({
@@ -39,6 +40,7 @@ export function CtaBand({
                 WhatsApp
               </WhatsAppLink>
             </div>
+            <LeadMagnetTrigger locale={locale} location={`cta-band:${location}`} variant="inline" className="mt-6" />
           </div>
         </div>
       </div>

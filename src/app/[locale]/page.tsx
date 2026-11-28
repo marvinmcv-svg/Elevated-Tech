@@ -18,6 +18,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProjectCard } from "@/components/portfolio/Portfolio";
 import { ProjectThumb } from "@/components/portfolio/ProjectThumb";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
+import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
 
 /** Strongest cases first: one per industry. */
 const FEATURED = ["restobar-os", "sccs-student-os", "haras-la-alhambra", "don-corte-fino", "spc", "firu-walk"];
@@ -36,6 +37,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Hero copy={t.hero} needs={needs} locale={locale} />
       <Stats stats={t.stats} />
       <Marquee items={t.marquee} />
+
+      {/* Lead magnet: value first for visitors not ready to book a call */}
+      <LeadMagnetTrigger locale={locale} location="home-band" />
 
       <Services copy={t.services} locale={locale} cta={{ label: p.home.servicesCta, href: `${home}/servicios` }} />
 

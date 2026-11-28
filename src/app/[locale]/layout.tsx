@@ -13,6 +13,7 @@ import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 import { Elias } from "@/components/elias/Elias";
+import { LeadMagnetPopup } from "@/features/lead-funnel/LeadMagnetPopup";
 import "../globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -68,6 +69,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <Footer locale={locale} copy={t.footer} nav={t.nav} />
             <WhatsAppFloat label={t.whatsappFloat} />
             <Elias locale={locale} />
+            <LeadMagnetPopup locale={locale} closeLabel={t.a11y.close} />
             <MotionRoot />
           </PreviewProvider>
         </LeadFormProvider>

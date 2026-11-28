@@ -8,7 +8,7 @@ import { services } from "../../src/content/services";
  */
 
 const LOCALES = ["es", "en"] as const;
-const STATIC = ["", "/servicios", "/proyectos", "/colegios", "/restaurantes", "/nosotros", "/contacto"];
+const STATIC = ["", "/servicios", "/proyectos", "/colegios", "/restaurantes", "/nosotros", "/contacto", "/diagnostico"];
 const ALL_PATHS = LOCALES.flatMap((l) => [
   ...STATIC.map((p) => `/${l}${p}`),
   ...services.map((s) => `/${l}/servicios/${s.slug}`),

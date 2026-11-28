@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entry("/restaurantes", 0.8),
     ...entry("/nosotros", 0.6),
     ...entry("/contacto", 0.7),
+    ...entry("/diagnostico", 0.8),
     ...services.flatMap((s) => entry(`/servicios/${s.slug}`, 0.8)),
     ...projects.flatMap((p) => entry(`/proyectos/${p.key}`, 0.6)),
   ];
