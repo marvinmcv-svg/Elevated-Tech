@@ -3,11 +3,35 @@
     "desktop",
     "mobile"
   ],
+  "ame-coffee": [
+    "desktop",
+    "mobile"
+  ],
+  "bencar": [
+    "desktop",
+    "mobile"
+  ],
   "bloom": [
     "desktop",
     "mobile"
   ],
+  "bolivia-fitness": [
+    "desktop",
+    "mobile"
+  ],
+  "caudilla": [
+    "desktop",
+    "mobile"
+  ],
+  "chalet-la-suisse": [
+    "desktop",
+    "mobile"
+  ],
   "don-corte-fino": [
+    "desktop",
+    "mobile"
+  ],
+  "dyes-grill": [
     "desktop",
     "mobile"
   ],
@@ -31,6 +55,10 @@
     "desktop",
     "mobile"
   ],
+  "haciendas-urucu": [
+    "desktop",
+    "mobile"
+  ],
   "haras-la-alhambra": [
     "desktop",
     "mobile"
@@ -43,7 +71,39 @@
     "desktop",
     "mobile"
   ],
+  "iri-cookies": [
+    "desktop",
+    "mobile"
+  ],
+  "isotek": [
+    "desktop",
+    "mobile"
+  ],
+  "jardin-de-asia": [
+    "desktop",
+    "mobile"
+  ],
+  "macororo": [
+    "desktop",
+    "mobile"
+  ],
+  "pollos-campeon": [
+    "desktop",
+    "mobile"
+  ],
   "restobar-os": [
+    "desktop",
+    "mobile"
+  ],
+  "rosario-hotels": [
+    "desktop",
+    "mobile"
+  ],
+  "rosario-travel": [
+    "desktop",
+    "mobile"
+  ],
+  "sarumadi": [
     "desktop",
     "mobile"
   ],
@@ -64,6 +124,26 @@
     "mobile"
   ],
   "spc": [
+    "desktop",
+    "mobile"
+  ],
+  "tinto": [
+    "desktop",
+    "mobile"
+  ],
+  "ugos-pizza": [
+    "desktop",
+    "mobile"
+  ],
+  "ventura-mall": [
+    "desktop",
+    "mobile"
+  ],
+  "wistupiku": [
+    "desktop",
+    "mobile"
+  ],
+  "zapi-piza": [
     "desktop",
     "mobile"
   ]
