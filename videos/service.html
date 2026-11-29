@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Elevated Tech · service explainer</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<style>
+  html, body { margin:0; background:#000; overflow:hidden; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:#07100b; font-family:Geist, sans-serif; color:#f2f7f4; }
+  .ab { position:absolute; }
+  .mono { font-family:'Geist Mono', monospace; font-weight:500; letter-spacing:.06em; }
+  .serif { font-family:Serif, serif; font-style:italic; }
+  #view { position:absolute; inset:0; perspective:2400px; perspective-origin:50% 40%; }
+  #world { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #dots { position:absolute; left:-3000px; top:-2400px; width:9000px; height:6000px; background-image:radial-gradient(rgb(255 255 255/.09) 2px, transparent 2.5px); background-size:56px 56px; }
+  .card { position:absolute; width:920px; height:600px; border-radius:34px; background:#0f1a14; border:2px solid rgb(255 255 255/.08); box-shadow:0 60px 120px -50px rgb(0 0 0/.9); }
+  .card .hd { position:absolute; left:0; right:0; top:0; height:92px; display:flex; align-items:center; gap:18px; padding:0 30px; border-bottom:1px solid rgb(255 255 255/.07); }
+  .card .ic { width:52px; height:52px; border-radius:16px; display:grid; place-items:center; color:#07100b; }
+  .card .lb { font-size:28px; font-weight:700; white-space:nowrap; }
+  .card .no { margin-left:auto; font-size:18px; color:#8e9a93; }
+  .card .bd { position:absolute; left:0; top:92px; width:920px; height:508px; overflow:hidden; }
+  .phone { position:absolute; border-radius:44px; background:#0b120e; border:3px solid #2c3a32; overflow:hidden; }
+  .phone .notch { position:absolute; left:50%; top:12px; width:96px; height:24px; margin-left:-48px; border-radius:99px; background:#000; }
+  .sk { border-radius:8px; background:#1d2822; }
+  .spin { border-radius:99px; border:8px solid #2c3a32; border-top-color:#fbbf24; }
+  .pill { position:absolute; display:inline-flex; gap:10px; align-items:center; padding:14px 22px; border-radius:99px; font-size:24px; font-weight:700; white-space:nowrap; }
+  .pill.good { background:rgb(var(--tint)); color:#07100b; }
+  .pill.bad { background:#f43f5e; color:#fff; }
+  .pill.warn { background:#fbbf24; color:#07100b; }
+  .cell { position:absolute; width:116px; height:48px; border-radius:8px; }
+  .dotr,.doty,.dotg { display:block; width:12px; height:12px; border-radius:99px; } .dotr { background:#ff5f57 } .doty { background:#febc2e } .dotg { background:#28c840 }
+  .dt { display:block; width:10px; height:10px; border-radius:99px; background:rgb(255 255 255/.75); }
+  #orb { position:absolute; left:0; top:0; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:99px; background:radial-gradient(circle at 35% 30%, #fff, #c9ffe0 40%, rgb(var(--tint)) 75%); box-shadow:0 0 30px 8px rgb(var(--tint)/.55), 0 0 90px 30px rgb(var(--tint)/.25); z-index:5; }
+  #caption { position:absolute; left:50%; bottom:74px; max-width:1500px; transform:translateX(-50%); padding:14px 28px; border-radius:18px; background:rgb(7 16 11/.85); font-size:34px; font-weight:600; line-height:1.25; text-align:center; white-space:normal; }
+  #end { position:absolute; inset:0; background:#07100b; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="view"><div id="world"><div id="dots"></div></div></div>
+  <div id="hud">
+    <div class="ab" style="left:60px;top:46px;display:flex;align-items:center;gap:14px">
+      <div style="width:42px;height:42px;border-radius:12px;background:#19e36b;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#07100b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/><path d="m8 19 4-4 4 4" opacity=".55"/></svg></div>
+      <div style="font-size:24px;font-weight:700">Elevated <span style="color:#19e36b">Tech</span></div>
+      <div id="hudSvc" class="mono" style="font-size:18px;color:#8e9a93;margin-left:8px"></div>
+    </div>
+    <div id="hudStep" class="ab mono" style="right:60px;top:56px;font-size:18px;color:#8e9a93"></div>
+    <div class="ab" style="left:60px;right:60px;bottom:44px;height:4px;border-radius:4px;background:rgb(255 255 255/.08)"><div id="prog" style="height:100%;border-radius:4px;background:rgb(var(--tint));transform-origin:0 50%"></div></div>
+  </div>
+  <div id="caption"></div>
+  <div id="end">
+    <canvas id="glow" width="1920" height="1080" class="ab" style="left:0;top:0"></canvas>
+    <div id="eIcon" class="ab" style="left:960px;top:300px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:40px;background:rgb(var(--tint));display:grid;place-items:center;color:#07100b"></div>
+    <div id="eTitle" class="ab" style="left:960px;top:420px;font-size:86px;font-weight:800;letter-spacing:-.04em;transform:translateX(-50%);white-space:nowrap"></div>
+    <div id="eOut" class="ab serif" style="left:960px;top:540px;font-size:62px;color:rgb(var(--tint));transform:translateX(-50%);white-space:nowrap"></div>
+    <div id="eCta" class="ab" style="left:960px;top:680px;transform:translateX(-50%);display:flex;gap:18px;align-items:center;white-space:nowrap">
+      <div id="eBtn" style="padding:22px 40px;border-radius:99px;background:#19e36b;color:#07100b;font-size:32px;font-weight:800"></div>
+      <div id="eUrl" class="mono" style="font-size:28px;color:#cfe9da;min-width:420px"></div>
+    </div>
+  </div>
+</div>
+<script src="kit/kit.js"></script>
+<script src="services.js"></script>
+<script src="widgets.js"></script>
+<script src="data/timing.js"></script>
+<script>
+const KEY = params.get('svc') || 'web';
+const S = SERVICES[KEY];
+const TINT = S.tint, PAIN = '251 191 36';
+document.documentElement.style.setProperty('--tint', TINT);
+$('#stage').style.setProperty('--tint', TINT);
+const TM = (window.TIMING && TIMING[KEY] && TIMING[KEY][LANG]) || { lines: S.stations.map(() => 3), cta: 2.5 };
+
+// ---- timeline from the narration lengths ----
+const N = S.stations.length, TRAVEL = 0.8;
+const arrive = [], dwell = [], speak = [];
+let tt = 0.7;
+for (let i = 0; i < N; i++) { arrive[i] = tt; speak[i] = tt + 0.2; dwell[i] = Math.max(TM.lines[i] + 0.75, 3.3); tt += dwell[i] + (i < N - 1 ? TRAVEL : 0); }
+const REVEAL = tt, END = REVEAL + 2.3, CTA_AT = END + 0.45;
+const DUR = +(CTA_AT + Math.max(TM.cta + 1.5, 3.6)).toFixed(2);
+window.VIDEO = { w: 1920, h: 1080, duration: DUR };
+window.TL = { arrive, dwell, REVEAL, END, DUR };
+
+// ---- the world: five stations on a zig-zag course ----
+const POS = [[0, 0], [1500, -70], [3000, 0], [3000, 1060], [1500, 1130]];
+const cards = S.stations.map((st, i) => {
+  const tint = i === 0 ? PAIN : TINT;
+  const c = h(`<div class="card" style="left:${POS[i][0] - 460}px;top:${POS[i][1] - 300}px;--tint:${tint}">
+    <div class="hd"><div class="ic" style="background:rgb(${tint})">${i === 0 ? `<svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01" stroke="#07100b" stroke-width="3" stroke-linecap="round"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" fill="none" stroke="#07100b" stroke-width="2"/></svg>` : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#07100b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[KEY]}</svg>`}</div>
+      <div class="lb">${L(st.label)}</div><div class="no mono">${String(i + 1).padStart(2, '0')}</div></div><div class="bd"></div></div>`);
+  $('#world').appendChild(c);
+  c.update = W[st.type](c.querySelector('.bd'), st.data, tint);
+  return c;
+});
+const orb = h('<div id="orb"></div>'); $('#world').appendChild(orb);
+const contact = i => [POS[i][0], POS[i][1] - 300 - 30];
+
+// ---- camera keyframes ----
+const camK = { x: [], y: [], s: [], tilt: [] };
+const key = (t, x, y, s, tilt = 0) => { camK.x.push([t, x]); camK.y.push([t, y]); camK.s.push([t, s]); camK.tilt.push([t, tilt]); };
+key(0, POS[0][0], POS[0][1] + 70, 1.08);
+for (let i = 0; i < N; i++) {
+  key(arrive[i] + 0.05, POS[i][0], POS[i][1] + 70, 1.0);
+  key(arrive[i] + dwell[i], POS[i][0], POS[i][1] + 70, 1.0);
+  if (i < N - 1) { const m = arrive[i] + dwell[i] + TRAVEL * 0.5; key(m, (POS[i][0] + POS[i + 1][0]) / 2, (POS[i][1] + POS[i + 1][1]) / 2 - 60, 0.72); }
+}
+const BX = 1500, BY = 520;
+key(REVEAL + 1.1, BX, BY, 0.36, 18);
+key(END, BX, BY + 40, 0.34, 20);
+const cam = { x: kf(camK.x), y: kf(camK.y), s: kf(camK.s), tilt: kf(camK.tilt) };
+
+// ---- orb path: rest on the station, hop between, slow-motion arc home on the reveal ----
+function orbAt(t) {
+  if (t < arrive[0]) { const k = seg(t, 0, arrive[0]); const [x, y] = contact(0); return { x, y: y - (1 - easeIn(k)) * 500, sq: 0 }; }
+  for (let i = 0; i < N; i++) {
+    const a = arrive[i], l = a + dwell[i];
+    if (t >= a && t <= l) { const [x, y] = contact(i); return { x, y: y - Math.abs(Math.sin((t - a) * 3)) * 10 * seg(t, a + 0.3, a + 0.6), sq: Math.max(0, 1 - (t - a) / 0.12) }; }
+    if (i < N - 1 && t > l && t < arrive[i + 1]) {
+      const k = (t - l) / TRAVEL, [x0, y0] = contact(i), [x1, y1] = contact(i + 1);
+      return { x: lerp(x0, x1, k), y: lerp(y0, y1, k) - Math.sin(Math.PI * k) * 320, sq: -Math.sin(Math.PI * k) * 0.6 };
+    }
+  }
+  const k = clamp((t - REVEAL) / 2.2), w = 1 - Math.pow(1 - k, 2);
+  const [x0, y0] = contact(N - 1), [x1, y1] = contact(0);
+  return { x: lerp(x0, x1, w), y: lerp(y0, y1, w) - Math.sin(Math.PI * w) * 900, sq: 0, big: Math.sin(Math.PI * k) };
+}
+
+// ---- static text ----
+$('#hudSvc').textContent = '/ ' + L(S.title);
+$('#eIcon').innerHTML = `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#07100b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[KEY]}</svg>`;
+$('#eTitle').textContent = L(S.title);
+$('#eOut').textContent = L(S.outcome);
+$('#eBtn').textContent = LANG === 'es' ? 'Cotiza gratis' : 'Free quote';
+(() => { const c = $('#glow').getContext('2d'), g = c.createRadialGradient(960, 420, 0, 960, 420, 700); g.addColorStop(0, `rgba(${TINT.split(' ').join(',')},.22)`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); })();
+const URL_TXT = 'elevated-tech.vercel.app';
+const LINES = S.stations.map(st => L(st.say));
+
+// ---- sound cues + voice ----
+const CUEF = { checklist: [0.12, 0.29, 0.46, 0.63], chat: [0.06, 0.26, 0.46, 0.66], toasts: [0.12, 0.42], flow: [0.12, 0.3, 0.48], dashboard: [0.45, 0.62], canvas: [0.72], browser: [0.35, 0.5, 0.62, 0.74], booking: [0.3, 0.55], stores: [0.3, 0.42], receipt: [0.55], swatches: [0.05, 0.12, 0.19, 0.26, 0.33], prompt: [0.38, 0.42], variants: [0.74], calendar: [0.06, 0.25, 0.45, 0.65], loading: [0.62], unread: [0.1, 0.25, 0.4, 0.55], paper: [0.3], lost: [0.68], feed: [0.55] };
+const CK = { checklist: 'tick', chat: 'pop', toasts: 'ding', flow: 'whoosh', dashboard: 'pop', canvas: 'ding', browser: 'pop', booking: 'click', stores: 'ding', receipt: 'impact', swatches: 'pop', prompt: 'click', variants: 'ding', calendar: 'pop', loading: 'impact', unread: 'pop', paper: 'tick', lost: 'impact', feed: 'impact' };
+const CUES = [];
+const cue = (t, kind, gain = 1) => CUES.push({ t: +t.toFixed(3), kind, gain });
+for (let i = 0; i < N; i++) {
+  cue(arrive[i], 'pop', 0.7);
+  (CUEF[S.stations[i].type] || []).forEach(f => cue(arrive[i] + dwell[i] * f, CK[S.stations[i].type] || 'tick', 0.55));
+  if (i < N - 1) cue(arrive[i] + dwell[i] + 0.05, 'whoosh', 0.45);
+}
+cue(REVEAL, 'whoosh', 0.7); cue(REVEAL + 0.4, 'riser', 0.4); cue(END, 'impact', 0.6); cue(END + 1.2, 'ding', 0.4);
+window.CUES = CUES;
+window.VOICE = [...S.stations.map((st, i) => ({ t: speak[i], text: st.say })), { t: CTA_AT, text: S.cta }];
+window.MUSIC = { style: 'groove', bpm: 112, gain: 0.42, voice: { es: 'ef_dora', en: 'af_heart' }, poster: END + 2.2 };
+
+window.seek = function (t) {
+  t = clamp(t, 0, DUR - 1e-4);
+  // camera
+  const s = cam.s(t), cx = cam.x(t), cy = cam.y(t), tilt = cam.tilt(t);
+  $('#world').style.transform = `translate(960px, 560px) rotateX(${tilt}deg) scale(${s}) translate(${-cx}px, ${-cy}px)`;
+  // stations
+  let cur = -1;
+  for (let i = 0; i < N; i++) if (t >= arrive[i] - 0.1) cur = i;
+  const revealing = t > REVEAL;
+  cards.forEach((c, i) => {
+    const active = i === cur && !revealing;
+    c.style.opacity = revealing ? 1 : active ? 1 : i < cur ? 0.5 : 0.38;
+    c.style.borderColor = active ? `rgb(${i === 0 ? PAIN : TINT} / .55)` : 'rgb(255 255 255/.08)';
+    c.update(t - arrive[i], dwell[i]);
+  });
+  // orb
+  const o = orbAt(t);
+  const sx = 1 + 0.25 * o.sq, sy = 1 - 0.2 * o.sq;
+  orb.style.transform = `translate(${o.x}px, ${o.y}px) scale(${(o.sq >= 0 ? sx : 1 + 0.1 * -o.sq) * (1 + (o.big || 0) * 1.6)}, ${(o.sq >= 0 ? sy : 1 - 0.08 * -o.sq) * (1 + (o.big || 0) * 1.6)})`;
+  // captions
+  let cap = '', capA = 0;
+  for (let i = 0; i < N; i++) { const a = speak[i], b = speak[i] + TM.lines[i] + 0.35; if (t >= a - 0.05 && t <= b) { cap = LINES[i]; capA = seg(t, a - 0.05, a + 0.1) * (1 - seg(t, b - 0.15, b)); } }
+  if (t >= CTA_AT - 0.05) { cap = ''; }
+  $('#caption').textContent = cap; $('#caption').style.opacity = cap ? capA : 0;
+  // hud
+  const stepLbl = LANG === 'es' ? 'PASO' : 'STEP';
+  $('#hudStep').textContent = cur >= 0 && !revealing ? `${stepLbl} ${String(cur + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}` : '';
+  $('#prog').style.transform = `scaleX(${t / DUR})`;
+  $('#hud').style.opacity = 1 - seg(t, END - 0.2, END + 0.3);
+  // end card
+  const e = seg(t, END - 0.1, END + 0.45);
+  $('#end').style.opacity = e; show($('#end'), e > 0);
+  if (e > 0) {
+    const u = t - END;
+    const ic = spring(u, 14, 0.6); $('#eIcon').style.transform = `scale(${ic}) rotate(${(1 - ic) * -30}deg)`;
+    const ti = spring(u - 0.2, 14, 0.8); css($('#eTitle'), { opacity: seg(u, 0.2, 0.35), transform: `translateX(-50%) translateY(${(1 - ti) * 30}px)` });
+    css($('#eOut'), { opacity: seg(u, 0.45, 0.65) });
+    const ct = spring(u - 0.7, 16, 0.7); css($('#eCta'), { opacity: seg(u, 0.7, 0.8), transform: `translateX(-50%) scale(${0.9 + 0.1 * ct})` });
+    $('#eUrl').textContent = URL_TXT.slice(0, Math.round(seg(u, 0.85, 1.6) * URL_TXT.length));
+  }
+};
+seek(0);
+previewControls();
+</script>
+</body>
+</html>

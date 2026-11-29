@@ -14,3 +14,8 @@ films/out/
 # Playwright
 /test-results/
 /playwright-report/
+
+# Video sources (videos/): renders and voice cache stay local; finals are copied to public/media/videos
+videos/out/
+videos/.cache/
+videos/__pycache__/
