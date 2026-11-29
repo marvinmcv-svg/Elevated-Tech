@@ -1,3 +1,4 @@
+import { VideoSection } from "@/components/sections/VideoSection";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
@@ -37,6 +38,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Hero copy={t.hero} needs={needs} locale={locale} />
       <Stats stats={t.stats} />
       <Marquee items={t.marquee} />
+      <VideoSection locale={locale} video="promo" />
 
       {/* Lead magnet: value first for visitors not ready to book a call */}
       <LeadMagnetTrigger locale={locale} location="home-band" />

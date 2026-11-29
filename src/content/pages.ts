@@ -55,6 +55,15 @@ export type PagesCopy = {
   breadcrumbHome: string;
   /** Card beside every FAQ list: for questions the list doesn't answer. */
   faqAside: { label: string; title: string; question: string; answer: string; askElias: string; whatsapp: string };
+  /** Narrated videos (videos/ → public/media/videos): the home promo and one explainer per service. */
+  videos: {
+    soundOn: string;
+    soundOff: string;
+    play: string;
+    pause: string;
+    promo: { eyebrow: string; title: string; body: string; label: string };
+    explainer: { eyebrow: string; title: string; body: string; label: string };
+  };
 };
 
 export const pages: Record<Locale, PagesCopy> = {
@@ -164,6 +173,24 @@ export const pages: Record<Locale, PagesCopy> = {
       },
     },
     breadcrumbHome: "Inicio",
+    videos: {
+      soundOn: "Activar sonido",
+      soundOff: "Silenciar",
+      play: "Reproducir",
+      pause: "Pausar",
+      promo: {
+        eyebrow: "Elevated Tech en 15 segundos",
+        title: "Esto es lo que hacemos.",
+        body: "Webs, agentes de IA, automatización y sistemas a medida, hechos en Santa Cruz de la Sierra. Activa el sonido.",
+        label: "Video de presentación de Elevated Tech",
+      },
+      explainer: {
+        eyebrow: "Explicado en 30 segundos",
+        title: "Cómo funciona, de principio a fin.",
+        body: "Activa el sonido y te lo contamos paso a paso: el problema, lo que hacemos y el resultado.",
+        label: "Video explicativo del servicio",
+      },
+    },
     faqAside: {
       label: "¿Otra duda?",
       title: "Si tu pregunta no está aquí, pregúntala.",
@@ -279,6 +306,24 @@ export const pages: Record<Locale, PagesCopy> = {
       },
     },
     breadcrumbHome: "Home",
+    videos: {
+      soundOn: "Sound on",
+      soundOff: "Mute",
+      play: "Play",
+      pause: "Pause",
+      promo: {
+        eyebrow: "Elevated Tech in 15 seconds",
+        title: "This is what we do.",
+        body: "Websites, AI agents, automation and custom systems, made in Santa Cruz, Bolivia. Turn the sound on.",
+        label: "Elevated Tech promo video",
+      },
+      explainer: {
+        eyebrow: "Explained in 30 seconds",
+        title: "How it works, start to finish.",
+        body: "Turn the sound on and we'll walk you through it: the problem, what we do and the result.",
+        label: "Service explainer video",
+      },
+    },
     faqAside: {
       label: "Another question?",
       title: "If your question isn't here, just ask.",

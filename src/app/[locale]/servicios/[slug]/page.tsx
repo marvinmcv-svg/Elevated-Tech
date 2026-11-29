@@ -22,6 +22,7 @@ import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { FaqSection } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { VideoSection } from "@/components/sections/VideoSection";
 
 export const dynamicParams = false;
 
@@ -132,6 +133,9 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
             </aside>
           </div>
         </section>
+
+        {/* ───────────── Narrated explainer (videos/make.py) ───────────── */}
+        <VideoSection locale={locale} video={service.key} />
 
         {/* ───────────── Film: the procedure, shown in our live products ───────────── */}
         <section id="como-funciona" className="on-dark relative overflow-hidden bg-night py-20 text-white sm:py-28">
