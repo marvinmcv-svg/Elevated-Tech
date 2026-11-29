@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { pages } from "@/content/pages";
-import { projects } from "@/content/portfolio";
+import { projects, screenshotsOf } from "@/content/portfolio";
 import { isLocale } from "@/lib/i18n";
 import { breadcrumbLd, JsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Portfolio } from "@/components/portfolio/Portfolio";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { ProjectFan } from "@/components/ui/HeroVisuals";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -30,14 +31,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
         eyebrow={copy.eyebrow}
         title={copy.title.replace("{n}", String(projects.length))}
         body={copy.body}
-        aside={
-          <p data-reveal className="flex items-baseline gap-3 lg:justify-end lg:pb-2">
-            <span data-count={projects.length} className="text-7xl font-semibold tracking-[-0.05em] text-ink sm:text-8xl">
-              {projects.length}
-            </span>
-            <span className="max-w-[9rem] text-sm leading-snug text-muted">{copy.countLabel}</span>
-          </p>
-        }
+        aside={<ProjectFan items={projects.filter((pr) => screenshotsOf(pr.key).desktop).slice(0, 3)} locale={locale} count={projects.length} label={copy.countLabel} />}
       />
       <section id="proyectos" className="relative bg-mist py-16 sm:py-24">
         <div className="container-x">

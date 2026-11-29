@@ -582,3 +582,19 @@ details.faq[open] .faq-num { color: var(--color-brand-ink); }
   .js .feature-grid:not([data-in]) .feature-line { transform: none; }
   .js .change-list:not([data-in]) .strike { background-size: 100% 1.5px; }
 }
+
+/* /servicios hero: services orbiting the mark (each chip counter-turns to stay upright) */
+.orbit { animation: fx-spin 60s linear infinite; }
+.orbit-chip { animation: fx-spin 60s linear infinite reverse; }
+
+/* case study info card: gradient edge in the project's own accent */
+.case-info {
+  background:
+    linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.85)) padding-box,
+    linear-gradient(150deg, var(--accent), var(--color-line) 40%, var(--color-line) 70%, color-mix(in oklab, var(--accent) 50%, transparent)) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 30px 60px -40px color-mix(in oklab, var(--accent) 80%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .orbit-chip, .fx-drift, .fx-drift-rev, .fx-float { animation: none !important; }
+}

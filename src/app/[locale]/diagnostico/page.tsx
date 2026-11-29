@@ -4,6 +4,7 @@ import { isLocale } from "@/lib/i18n";
 import { breadcrumbLd, JsonLd, pageMetadata } from "@/lib/seo";
 import { buttonClasses, cn } from "@/lib/ui";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { FaqSection } from "@/components/sections/Faq";
 import { ArrowRight, Check } from "@/components/ui/Icons";
 import { funnelCopy } from "@/features/lead-funnel/copy";
 import { FUNNEL_PATH } from "@/features/lead-funnel/funnel.config";
@@ -68,7 +69,10 @@ export default async function LeakCalculatorPage({ params }: { params: Promise<{
         </div>
       </section>
 
-      <section className="bg-mist py-16 sm:py-24">
+      <section data-inview className="fx-zone relative isolate overflow-hidden bg-mist py-16 sm:py-24">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_60%_70%_at_50%_40%,black,transparent_75%)]" />
+        <div aria-hidden="true" className="fx-drift absolute -left-32 top-10 -z-10 size-[32rem] rounded-full bg-brand/20 blur-[110px]" />
+        <div aria-hidden="true" className="fx-drift-rev absolute -right-32 bottom-0 -z-10 size-[30rem] rounded-full bg-[rgb(45_212_191/0.16)] blur-[110px]" />
         <div className="container-x">
           <div className="mx-auto max-w-3xl">
             <InteractiveLeadMagnet locale={locale} />
@@ -76,24 +80,7 @@ export default async function LeakCalculatorPage({ params }: { params: Promise<{
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-24">
-        <div className="container-x">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="text-3xl font-semibold tracking-tight">{t.faqTitle}</h2>
-            <div className="mt-8 divide-y divide-line border-y border-line">
-              {t.faq.map((f) => (
-                <details key={f.q} className="faq group py-5">
-                  <summary className="flex cursor-pointer items-center justify-between gap-4 text-lg font-medium">
-                    {f.q}
-                    <span aria-hidden="true" className="faq-icon text-2xl leading-none text-brand-ink transition-transform duration-300">+</span>
-                  </summary>
-                  <p className="pt-3 text-ink-soft">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <FaqSection eyebrow={t.crumb} title={t.faqTitle} items={t.faq} locale={locale} className="py-16 sm:py-24" />
 
       <JsonLd data={breadcrumbLd(locale, [[home, ""], [t.crumb, FUNNEL_PATH]])} />
     </>

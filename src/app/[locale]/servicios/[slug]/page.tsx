@@ -197,7 +197,7 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         </section>
 
         {/* ───────────── Before / after ───────────── */}
-        <section className="on-dark grain relative isolate overflow-hidden bg-night py-24 text-white sm:py-32">
+        <section data-inview className="fx-zone on-dark grain relative isolate overflow-hidden bg-night py-24 text-white sm:py-32">
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_70%_at_50%_0%,black,transparent_80%)]" />
           <div aria-hidden="true" className="absolute -left-40 top-1/3 -z-10 size-[30rem] rounded-full bg-[rgb(244_63_94/0.10)] blur-[120px]" />
           <div aria-hidden="true" className="fx-drift absolute -right-32 top-10 -z-10 size-[36rem] rounded-full bg-brand/20 blur-[120px]" />

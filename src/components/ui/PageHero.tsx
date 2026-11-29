@@ -27,15 +27,17 @@ export function PageHero({
   return (
     <section
       id="top"
+      data-inview
       className={cn(
-        "relative isolate overflow-hidden pb-16 pt-28 sm:pb-20 lg:pt-36",
+        "fx-zone relative isolate overflow-hidden pb-16 pt-28 sm:pb-20 lg:pt-36",
         dark ? "on-dark bg-night text-white" : "bg-white",
         className,
       )}
     >
       <div aria-hidden="true" className={cn("absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_70%_30%,black,transparent_75%)]", dark ? "bg-grid-dark" : "bg-grid")} />
-      <div aria-hidden="true" className="absolute -right-40 top-0 -z-10 size-[40rem] rounded-full bg-brand/20 blur-[120px]" />
-      <div className={cn("container-x", !!aside && "grid items-end gap-12 lg:grid-cols-[1.3fr_0.7fr]")}>
+      <div aria-hidden="true" className="fx-drift absolute -right-40 top-0 -z-10 size-[40rem] rounded-full bg-brand/20 blur-[120px]" />
+      <div aria-hidden="true" className="fx-drift-rev absolute -left-40 bottom-[-10rem] -z-10 size-[30rem] rounded-full bg-[rgb(45_212_191/0.12)] blur-[110px]" />
+      <div className={cn("container-x", !!aside && "grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]")}>
         <div>
           <Breadcrumbs crumbs={crumbs} dark={dark} />
           <Eyebrow dark={dark}>{eyebrow}</Eyebrow>

@@ -21,8 +21,10 @@ const ICONS = [
  */
 export function Process({ copy }: { copy: Dictionary["process"] }) {
   return (
-    <section id="proceso" className="relative overflow-hidden bg-white py-24 sm:py-32">
+    <section id="proceso" data-inview className="fx-zone relative isolate overflow-hidden bg-white py-24 sm:py-32">
       <div aria-hidden="true" className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]" />
+      <div aria-hidden="true" className="fx-drift absolute -left-48 top-1/4 -z-10 size-[34rem] rounded-full bg-brand/14 blur-[120px]" />
+      <div aria-hidden="true" className="fx-drift-rev absolute -right-48 top-2/3 -z-10 size-[32rem] rounded-full bg-[rgb(45_212_191/0.12)] blur-[120px]" />
       <div className="container-x relative">
         <SectionHeader eyebrow={copy.eyebrow} title={copy.title} body={copy.body} align="center" />
 
