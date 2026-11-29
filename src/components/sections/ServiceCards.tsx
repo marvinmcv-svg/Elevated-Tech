@@ -4,20 +4,11 @@ import { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import { services, serviceUi } from "@/content/services";
 import { ArrowUpRight, ServiceIcon } from "@/components/ui/Icons";
-import { cn } from "@/lib/ui";
+import { cn, serviceTint } from "@/lib/ui";
 import { ServiceVisual } from "./ServiceVisuals";
 
 const BIG = new Set(["web", "ai", "content", "social"]);
-const TINT: Record<string, string> = {
-  web: "25 227 107",
-  ai: "25 227 107",
-  automation: "45 212 191",
-  apps: "163 230 53",
-  systems: "16 185 129",
-  ux: "124 156 255",
-  content: "245 158 11",
-  social: "255 77 109",
-};
+const TINT = serviceTint;
 
 /**
  * Premium service cards:

@@ -19,3 +19,18 @@ export function buttonClasses(variant: Variant = "primary", size: "md" | "lg" | 
   const sizes = { sm: "h-10 px-4 text-sm", md: "h-12 px-6 text-[15px]", lg: "h-14 px-7 text-base" };
   return cn(base, variants[variant], sizes[size]);
 }
+
+/** Accent colour per service (RGB triplet for rgb(var(--tint) / a)). Shared by cards, chips and links. */
+export const serviceTint: Record<string, string> = {
+  web: "25 227 107",
+  ai: "25 227 107",
+  automation: "45 212 191",
+  apps: "163 230 53",
+  systems: "16 185 129",
+  ux: "124 156 255",
+  content: "245 158 11",
+  social: "255 77 109",
+};
+
+/** A small rotating palette for feature grids, so a row of cards isn't one flat colour. */
+export const featureTints = ["25 227 107", "45 212 191", "163 230 53", "124 156 255", "245 158 11", "16 185 129"];

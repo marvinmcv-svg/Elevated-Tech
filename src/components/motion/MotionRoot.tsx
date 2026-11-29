@@ -21,6 +21,7 @@ declare global {
  *  - [data-draw="x" | "y"]    line that draws with scroll progress
  *  - [data-timeline]          process timeline with the robot walking down it
  *  - .spotlight               cursor-following glow on cards
+ *  - [data-inview]            sets data-in (once) / data-live (while visible) for CSS effects
  * Everything is skipped for prefers-reduced-motion; content stays fully visible.
  */
 export function MotionRoot() {
@@ -57,6 +58,30 @@ export function MotionRoot() {
     document.addEventListener("pointermove", onMove, { passive: true });
     return () => document.removeEventListener("pointermove", onMove);
   }, []);
+
+  // [data-inview]: gets data-in the first time it scrolls into view (CSS entrance effects)
+  // and data-live while on screen (CSS loops only run while visible). Works with reduced
+  // motion too: CSS turns the movement off, the end state still shows.
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>("[data-inview]");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => (el.dataset.in = "true"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const el = e.target as HTMLElement;
+          if (e.isIntersecting) {
+            el.dataset.in = "true";
+            el.dataset.live = "true";
+          } else delete el.dataset.live;
+        }),
+      { threshold: 0.12 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
 
   // Client-side navigation: start the new page at the top (Lenis keeps its own scroll target).
   useEffect(() => {

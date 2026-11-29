@@ -53,6 +53,8 @@ export type PagesCopy = {
   schools: { meta: Meta };
   restaurants: { meta: Meta };
   breadcrumbHome: string;
+  /** Card beside every FAQ list: for questions the list doesn't answer. */
+  faqAside: { label: string; title: string; question: string; answer: string; askElias: string; whatsapp: string };
 };
 
 export const pages: Record<Locale, PagesCopy> = {
@@ -162,6 +164,14 @@ export const pages: Record<Locale, PagesCopy> = {
       },
     },
     breadcrumbHome: "Inicio",
+    faqAside: {
+      label: "¿Otra duda?",
+      title: "Si tu pregunta no está aquí, pregúntala.",
+      question: "¿Y si mi caso es distinto?",
+      answer: "Cuéntame tu negocio y te digo por dónde empezar. Si hace falta, te paso con el equipo.",
+      askElias: "Pregúntale a El-IAs",
+      whatsapp: "WhatsApp",
+    },
   },
   en: {
     home: {
@@ -269,6 +279,14 @@ export const pages: Record<Locale, PagesCopy> = {
       },
     },
     breadcrumbHome: "Home",
+    faqAside: {
+      label: "Another question?",
+      title: "If your question isn't here, just ask.",
+      question: "What if my case is different?",
+      answer: "Tell me about your business and I'll tell you where to start. If needed, I'll pass you to the team.",
+      askElias: "Ask El-IAs",
+      whatsapp: "WhatsApp",
+    },
   },
 };
 

@@ -192,6 +192,17 @@ export function Elias({ locale }: { locale: Locale }) {
     dismissNudge();
   };
 
+  // Other parts of the page (e.g. the FAQ card) open the chat with: window.dispatchEvent(new Event("elias:open"))
+  useEffect(() => {
+    const onOpen = () => {
+      setOpen(true);
+      setNudge(false);
+      track("elias_open", { locale });
+    };
+    window.addEventListener("elias:open", onOpen);
+    return () => window.removeEventListener("elias:open", onOpen);
+  }, [locale]);
+
   const send = useCallback(
     async (text: string) => {
       const q = text.trim();

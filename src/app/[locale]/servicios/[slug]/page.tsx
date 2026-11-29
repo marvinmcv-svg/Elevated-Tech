@@ -14,11 +14,14 @@ import { LeadButton } from "@/components/ui/LeadButton";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { SectionHeader, Eyebrow } from "@/components/ui/SectionHeader";
 import { SplitText } from "@/components/ui/SplitText";
-import { ArrowRight, ArrowUpRight, Check, Plus, ServiceIcon, WhatsApp } from "@/components/ui/Icons";
-import { buttonClasses, cn } from "@/lib/ui";
+import { ArrowRight, ArrowUpRight, Check, ServiceIcon, WhatsApp } from "@/components/ui/Icons";
+import { buttonClasses, cn, serviceTint } from "@/lib/ui";
 import Link from "next/link";
 import { ServiceFilm } from "@/components/films/ServiceFilm";
 import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
+import { FeatureGrid } from "@/components/sections/FeatureGrid";
+import { FaqSection } from "@/components/sections/Faq";
+import { CtaBand } from "@/components/sections/CtaBand";
 
 export const dynamicParams = false;
 
@@ -142,17 +145,41 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         </section>
 
         {/* ───────────── The cost of waiting ───────────── */}
-        <section className="relative bg-mist py-24 sm:py-28">
+        <section className="relative isolate overflow-hidden bg-mist py-24 sm:py-28">
+          <div aria-hidden="true" className="absolute -left-32 -top-24 -z-10 size-[32rem] rounded-full bg-[rgb(245_158_11/0.16)] blur-[110px]" />
+          <div aria-hidden="true" className="absolute -right-24 bottom-0 -z-10 size-[26rem] rounded-full bg-[rgb(255_77_109/0.10)] blur-[100px]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_60%_70%_at_20%_20%,black,transparent_75%)]" />
           <div className="container-x">
             <SectionHeader eyebrow={ui.costLabel} title={c.costOfWaiting.title} body={c.costOfWaiting.body} />
-            <ol className="mt-14 grid gap-4 md:grid-cols-3">
+            <ol data-inview className="fx-zone mt-14 grid gap-4 md:grid-cols-3">
               {c.costOfWaiting.items.map((item, i) => (
-                <li key={item.title} data-reveal className="relative overflow-hidden rounded-3xl border border-line bg-white p-7">
-                  <span className="grid size-10 place-items-center rounded-full bg-[#fef3c7] font-mono text-sm text-[#b45309]">
+                <li
+                  key={item.title}
+                  data-reveal
+                  style={{ "--i": i } as React.CSSProperties}
+                  className="cost-card group relative overflow-hidden rounded-3xl bg-white p-7 shadow-[0_30px_60px_-40px_rgb(180_83_9/0.45)] transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1.5"
+                >
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#f59e0b] via-[#fb7185] to-[#f59e0b]" />
+                  <span aria-hidden="true" className="absolute -right-12 -top-12 size-36 rounded-full bg-[rgb(245_158_11/0.14)] blur-2xl transition-transform duration-700 group-hover:scale-150" />
+                  <span aria-hidden="true" className="pointer-events-none absolute -bottom-7 right-3 font-mono text-[6rem] font-semibold leading-none tracking-tighter text-[rgb(245_158_11/0.10)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{item.body}</p>
+                  <div className="relative">
+                    <div className="flex items-center justify-between">
+                      <span className="relative grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-[#fde68a] to-[#fb923c] font-mono text-sm font-semibold text-[#7c2d12] shadow-[0_10px_24px_-10px_rgb(234_88_12/0.8)]">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span aria-hidden="true" className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#c2410c]">
+                        <span className="fx-blink size-1.5 rounded-full bg-[#f43f5e]" />
+                        −Bs
+                      </span>
+                    </div>
+                    <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{item.body}</p>
+                    <span aria-hidden="true" className="mt-6 block h-1.5 overflow-hidden rounded-full bg-[#fde8d0]">
+                      <span className="fx-drain block h-full rounded-full bg-gradient-to-r from-[#f43f5e] to-[#f59e0b]" style={{ animationDelay: `${i * 0.7}s` }} />
+                    </span>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -160,47 +187,58 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         </section>
 
         {/* ───────────── What we do ───────────── */}
-        <section className="relative bg-white py-24 sm:py-32">
+        <section className="relative isolate overflow-hidden bg-white py-24 sm:py-32">
+          <div aria-hidden="true" className="absolute -right-40 top-10 -z-10 size-[36rem] rounded-full bg-brand/12 blur-[120px]" />
+          <div aria-hidden="true" className="absolute -left-40 bottom-0 -z-10 size-[30rem] rounded-full bg-[rgb(124_156_255/0.12)] blur-[110px]" />
           <div className="container-x">
             <SectionHeader eyebrow={c.hero.eyebrow} title={c.offer.title} body={c.offer.body} />
-            <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-              {c.offer.items.map((f) => (
-                <li key={f.title} data-reveal className="spotlight group bg-white p-7 transition-colors duration-500 hover:bg-brand-50/40">
-                  <span className="grid size-9 place-items-center rounded-full bg-brand-100 text-brand-ink transition-colors duration-500 group-hover:bg-brand group-hover:text-ink">
-                    <Check className="size-4" />
-                  </span>
-                  <h3 className="mt-6 text-lg font-semibold tracking-tight text-ink">{f.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{f.body}</p>
-                </li>
-              ))}
-            </ul>
+            <FeatureGrid items={c.offer.items} className="mt-14" />
           </div>
         </section>
 
         {/* ───────────── Before / after ───────────── */}
-        <section className="on-dark relative overflow-hidden bg-night py-24 text-white sm:py-32">
-          <div aria-hidden="true" className="absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_70%_at_50%_0%,black,transparent_80%)]" />
+        <section className="on-dark grain relative isolate overflow-hidden bg-night py-24 text-white sm:py-32">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_70%_at_50%_0%,black,transparent_80%)]" />
+          <div aria-hidden="true" className="absolute -left-40 top-1/3 -z-10 size-[30rem] rounded-full bg-[rgb(244_63_94/0.10)] blur-[120px]" />
+          <div aria-hidden="true" className="fx-drift absolute -right-32 top-10 -z-10 size-[36rem] rounded-full bg-brand/20 blur-[120px]" />
           <div className="container-x relative">
             <SectionHeader dark eyebrow={c.hero.eyebrow} title={c.change.title} />
-            <div className="mt-14 overflow-hidden rounded-3xl border border-white/10">
-              <div className="hidden grid-cols-[1fr_auto_1fr] gap-6 border-b border-white/10 bg-white/[0.03] px-7 py-4 font-mono text-[11px] uppercase tracking-[0.14em] md:grid">
-                <span className="text-white/45">{ui.before}</span>
-                <span />
-                <span className="text-brand">{ui.after}</span>
-              </div>
-              <ul>
-                {c.change.items.map((row) => (
-                  <li key={row.before} data-reveal className="grid gap-3 border-b border-white/10 px-7 py-6 last:border-b-0 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
-                    <p className="text-white/50 line-through decoration-white/25">{row.before}</p>
-                    <ArrowRight className="hidden size-5 text-brand md:block" />
-                    <p className="flex items-start gap-2.5 text-lg font-medium text-white">
-                      <Check className="mt-1 size-4 shrink-0 text-brand" />
-                      {row.after}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-14 hidden grid-cols-[1fr_4.5rem_1fr] gap-4 px-1 md:grid">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+                <span className="size-2 rounded-full bg-[#f43f5e]" />
+                {ui.before}
+              </span>
+              <span />
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
+                <span className="size-2 rounded-full bg-brand shadow-[0_0_10px_2px_rgb(25_227_107/0.7)]" />
+                {ui.after}
+              </span>
             </div>
+            <ul data-inview className="fx-zone change-list mt-4 space-y-3 md:mt-4">
+              {c.change.items.map((row, i) => (
+                <li key={row.before} data-reveal style={{ "--i": i } as React.CSSProperties} className="grid gap-2 md:grid-cols-[1fr_4.5rem_1fr] md:items-stretch md:gap-4">
+                  <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] px-5 py-5">
+                    <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-[rgb(244_63_94/0.14)] text-[#fb7185]">
+                      <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                    </span>
+                    <p className="text-white/55"><span className="strike">{row.before}</span></p>
+                  </div>
+                  <div aria-hidden="true" className="hidden items-center md:flex">
+                    <span className="change-arrow relative h-px flex-1 overflow-hidden bg-white/10">
+                      <span className="fx-flow absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-brand to-transparent" />
+                    </span>
+                    <ArrowRight className="-ml-1 size-4 text-brand" />
+                  </div>
+                  <div className="change-after relative flex items-center gap-3 overflow-hidden rounded-2xl border border-brand/25 bg-gradient-to-r from-brand/[0.14] to-brand/[0.04] px-5 py-5">
+                    <span aria-hidden="true" className="fx-shine-slow absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
+                    <span className="relative grid size-6 shrink-0 place-items-center rounded-full bg-brand text-ink shadow-[0_0_16px_rgb(25_227_107/0.6)]">
+                      <Check className="size-3.5" />
+                    </span>
+                    <p className="relative text-lg font-medium text-white">{row.after}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -230,69 +268,39 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         <Process copy={{ ...t.process, eyebrow: ui.processTitle }} />
 
         {/* ───────────── FAQ ───────────── */}
-        <section className="relative bg-white pb-24 sm:pb-32">
-          <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <SectionHeader eyebrow={ui.faqTitle} title={c.title} />
-            </div>
-            <div className="border-t border-line">
-              {c.faq.map((item, i) => (
-                <details key={item.q} data-reveal className="faq group border-b border-line" open={i === 0}>
-                  <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-left text-lg font-medium text-ink transition-colors hover:text-brand-ink sm:text-xl">
-                    {item.q}
-                    <span className="faq-icon grid size-9 shrink-0 place-items-center rounded-full bg-mist text-ink transition-transform duration-500 group-open:bg-brand">
-                      <Plus className="size-4" />
-                    </span>
-                  </summary>
-                  <div className="pb-7 pr-12 text-[16px] leading-relaxed text-ink-soft">
-                    <p>{item.a}</p>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqSection eyebrow={ui.faqTitle} title={c.title} items={c.faq} locale={locale} className="pb-24 sm:pb-32" />
 
         {/* ───────────── Final CTA ───────────── */}
-        <section className="relative bg-white pb-24 sm:pb-32">
-          <div className="container-x">
-            <div data-reveal className="relative overflow-hidden rounded-[2rem] bg-brand px-7 py-14 text-ink sm:px-14 sm:py-20">
-              <div aria-hidden="true" className="absolute -right-24 -top-24 size-80 rounded-full bg-white/30 blur-3xl" />
-              <div className="relative max-w-3xl">
-                <h2 className="text-balance text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]">{c.cta.title}</h2>
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/75">{c.cta.body}</p>
-                <div className="mt-9 flex flex-wrap gap-3">
-                  <LeadButton location={`service-${service.key}-cta`} need={need} variant="dark" size="lg">
-                    {c.hero.primary}
-                  </LeadButton>
-                  <WhatsAppLink location={`service-${service.key}-cta`} message={waMessage} className={buttonClasses("light", "lg")}>
-                    <WhatsApp className="size-5 text-[#25D366]" />
-                    {ui.whatsapp}
-                  </WhatsAppLink>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <CtaBand
+          locale={locale}
+          title={c.cta.title}
+          body={c.cta.body}
+          primary={c.hero.primary}
+          location={`service-${service.key}-cta`}
+          need={need}
+          waMessage={waMessage}
+          whatsappLabel={ui.whatsapp}
+        />
 
         {/* ───────────── Other services ───────────── */}
-        <section className="border-t border-line bg-white py-16">
+        <section className="border-t border-line bg-mist py-16">
           <div className="container-x">
             <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{ui.otherServices}</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {services
                 .filter((s) => s.slug !== slug)
                 .map((s) => (
-                  <li key={s.slug}>
+                  <li key={s.slug} style={{ "--tint": serviceTint[s.key] } as React.CSSProperties}>
                     <Link
                       href={`/${locale}/servicios/${s.slug}`}
-                      className="group flex items-center gap-3 rounded-2xl border border-line p-4 transition-colors hover:border-brand/40 hover:bg-brand-50/50"
+                      className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-line bg-white p-4 transition-[border-color,transform,box-shadow] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-[rgb(var(--tint)/0.5)] hover:shadow-[0_20px_40px_-24px_rgb(var(--tint)/0.8)]"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mist transition-colors group-hover:bg-brand">
+                      <span aria-hidden="true" className="absolute inset-0 -z-0 bg-gradient-to-r from-[rgb(var(--tint)/0.10)] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                      <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-[rgb(var(--tint)/0.14)] text-ink transition-colors duration-500 group-hover:bg-[rgb(var(--tint))]">
                         <ServiceIcon name={s.key} />
                       </span>
-                      <span className="flex-1 text-[15px] font-medium text-ink">{s.copy[locale].title}</span>
-                      <ArrowUpRight className="size-4 text-muted transition-transform group-hover:rotate-45 group-hover:text-ink" />
+                      <span className="relative flex-1 text-[15px] font-medium text-ink">{s.copy[locale].title}</span>
+                      <ArrowUpRight className="relative size-4 text-muted transition-transform group-hover:rotate-45 group-hover:text-ink" />
                     </Link>
                   </li>
                 ))}
