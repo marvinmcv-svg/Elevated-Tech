@@ -3,22 +3,17 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  trailingSlash: true,
+  // Cloudflare Workers has no built-in image optimizer; the images in /public are already sized webp.
   images: { unoptimized: true },
-  async headers() {
+  async redirects() {
+    // URLs from the short-lived English rebuild (Dec 2026), sent to their closest page here.
     return [
-      {
-        source: "/assets/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-        ],
-      },
+      { source: "/book", destination: "/es/contacto", permanent: true },
+      { source: "/book/", destination: "/es/contacto", permanent: true },
+      { source: "/process", destination: "/es/servicios", permanent: true },
+      { source: "/process/", destination: "/es/servicios", permanent: true },
+      { source: "/work", destination: "/es/proyectos", permanent: true },
+      { source: "/work/:path*", destination: "/es/proyectos", permanent: true },
     ];
   },
 };

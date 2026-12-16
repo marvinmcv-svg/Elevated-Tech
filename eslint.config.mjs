@@ -7,8 +7,6 @@ const compat = new FlatCompat({ baseDirectory: __dirname });
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
-  // Plain <img> on purpose: pre-sized WebP screenshots with srcset, no image optimizer on the edge.
-  { rules: { "@next/next/no-img-element": "off" } },
   { ignores: ["node_modules/**", ".next/**", "next-env.d.ts", ".open-next/**", ".wrangler/**", "cloudflare-env.d.ts"] },
 ];
 

@@ -27,14 +27,14 @@ export function track(event: string, params: Params = {}) {
   }
 }
 
-/** Event names from the spec. Elements can also fire them declaratively with data-track="…". */
 export const events = {
-  heroBook: "hero-book",
-  navBook: "nav-book",
-  caseBook: "case-book",
-  rxOpen: "rx-open",
-  rxMessage: "rx-message",
-  bookSubmit: "book-submit",
-  calculatorUsed: "calculator-used",
-  whatsappClick: "whatsapp-click",
+  whatsappClick: "whatsapp_click",
+  leadFormOpen: "lead_form_open",
+  leadFormSubmit: "lead_form_submit",
+  heroSlideChange: "hero_slide_change",
+  languageSwitch: "language_switch",
+  projectPreview: "project_preview",
+  projectVisit: "project_visit",
+  projectFilter: "project_filter",
+  filmPlay: "film_play",
 } as const;

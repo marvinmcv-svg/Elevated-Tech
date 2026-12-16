@@ -1,49 +1,44 @@
-import { CATEGORIES, CONTACT, FAQ, STUDIO, type Category } from "@/content/kb";
-import { site } from "./site";
+import type { Metadata } from "next";
+import type { Locale } from "@/lib/i18n";
+import { site } from "@/lib/site";
 
-export function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+/** Per-page metadata with canonical + hreflang alternates. `path` is locale-less ("" for home, "/proyectos"…). */
+export function pageMetadata(locale: Locale, path: string, meta: { title: string; description: string }): Metadata {
+  const url = `/${locale}${path}`;
+  return {
+    title: meta.title,
+    description: meta.description,
+    alternates: {
+      canonical: url,
+      languages: { es: `/es${path}`, en: `/en${path}`, "x-default": `/es${path}` },
+    },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      title: meta.title,
+      description: meta.description,
+      url,
+      locale: locale === "es" ? "es_BO" : "en_US",
+      alternateLocale: locale === "es" ? ["en_US"] : ["es_BO"],
+    },
+    twitter: { card: "summary_large_image", title: meta.title, description: meta.description },
+  };
 }
 
-export const orgJsonLd = () => ({
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": `${site.url}/#org`,
-  name: STUDIO.name,
-  url: site.url,
-  description: STUDIO.oneLiner,
-  telephone: `+${CONTACT.whatsapp}`,
-  founder: { "@type": "Person", name: STUDIO.founder },
-  address: { "@type": "PostalAddress", addressLocality: "Santa Cruz de la Sierra", addressCountry: "BO" },
-  areaServed: ["US", "CA", "MX", "GB", "EU", "AU", "BO"],
-  knowsLanguage: ["en", "es"],
-  makesOffer: CATEGORIES.map((c) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: c.title, url: `${site.url}${c.path}` } })),
-});
-
-export const serviceJsonLd = (c: Category) => {
-  const amount = c.price.match(/US\$([\d,]+)/)?.[1]?.replace(/,/g, "");
+/** JSON-LD BreadcrumbList from [name, locale-less path] pairs. */
+export function breadcrumbLd(locale: Locale, items: [string, string][]) {
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: `${c.title} ${c.em}`,
-    description: c.pitch,
-    url: `${site.url}${c.path}`,
-    provider: { "@id": `${site.url}/#org`, "@type": "ProfessionalService", name: STUDIO.name },
-    areaServed: "Worldwide",
-    offers: amount
-      ? { "@type": "Offer", priceCurrency: "USD", price: amount, description: `${c.price}. ${c.time}.`, url: `${site.url}/book/?topic=${c.id}` }
-      : { "@type": "Offer", description: `${c.price}. ${c.time}.`, url: `${site.url}/book/?topic=${c.id}` },
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: `${site.url}/${locale}${path}`,
+    })),
   };
-};
+}
 
-export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${site.url}${it.path}` })),
-});
-
-export const faqJsonLd = () => ({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-});
+export function JsonLd({ data }: { data: unknown }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}

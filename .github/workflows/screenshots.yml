@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       keys:
-        description: "Only these project slugs (space-separated). Empty = all."
+        description: "Only these project keys (space-separated). Empty = all."
         required: false
         default: ""
   push:
     paths:
-      - "src/content/kb.ts"
+      - "src/content/portfolio.ts"
       - "scripts/screenshots.cjs"
       - ".github/workflows/screenshots.yml"
 
@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/assets/work src/content/shots.json
+          git add public/projects src/content/screenshots.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update project screenshots"
           git pull --rebase origin "${GITHUB_REF_NAME}"
