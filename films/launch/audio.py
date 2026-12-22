@@ -134,4 +134,4 @@ mix = np.tanh(mix / np.percentile(np.abs(mix), 99.7) * 0.95)
 raw = tempfile.mktemp(".wav"); wavfile.write(raw, SR, (mix * 0.9).astype(np.float32))
 ff = ["ffmpeg", "-hide_banner", "-nostats", "-y", "-i", raw]; ln = "loudnorm=I=-14:TP=-1.2:LRA=11"
 out = subprocess.run(ff + ["-af", ln + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; m = json.loads(out[out.rindex("{"):])
-subprocess.run(ff + ["-af", f"volume={-14 - float(m['input_i'])}dB,alimiter=limit=0.84:level=false:attack=2:release=60:latency=1", "-ar", str(SR), "-c:a", "pcm_s24le", sys.argv[2]], check=True, capture_output=True); os.remove(raw)
+subprocess.run(ff + ["-af", f"volume={-14 - float(m['input_i'])}dB,alimiter=limit=0.75:level=false:attack=2:release=60:latency=1", "-ar", str(SR), "-c:a", "pcm_s24le", sys.argv[2]], check=True, capture_output=True); os.remove(raw)

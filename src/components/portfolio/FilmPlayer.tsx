@@ -158,10 +158,10 @@ export function FilmPlayer({
           type="button"
           onClick={toggleSound}
           aria-controls={id}
-          className="absolute bottom-3 right-3 z-10 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-ink shadow-[0_10px_40px_rgb(0_0_0/0.5)] transition-transform duration-300 hover:scale-105 sm:bottom-5 sm:right-5"
+          className="absolute bottom-3 left-3 z-10 inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-brand text-ink sm:px-4 text-sm font-semibold shadow-[0_10px_40px_rgb(0_0_0/0.5)] transition-transform duration-300 hover:scale-105 sm:bottom-5 sm:left-5"
         >
           {muted ? <SoundOff className="size-[18px]" /> : <Sound className="size-[18px]" />}
-          {muted ? labels.soundOn : labels.soundOff}
+          <span className="sr-only sm:not-sr-only">{muted ? labels.soundOn : labels.soundOff}</span>
         </button>
         <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-night/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/80 backdrop-blur sm:left-4 sm:top-4">
           <span className={cn("size-1.5 rounded-full", playing ? "animate-pulse bg-brand" : "bg-white/50")} />
