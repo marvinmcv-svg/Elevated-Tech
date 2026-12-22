@@ -37,4 +37,5 @@ export const events = {
   projectVisit: "project_visit",
   projectFilter: "project_filter",
   filmPlay: "film_play",
+  filmSound: "film_sound",
 } as const;

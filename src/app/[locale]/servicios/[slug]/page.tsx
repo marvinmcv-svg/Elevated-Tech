@@ -6,8 +6,9 @@ import { isLocale, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { pages, serviceCases } from "@/content/pages";
-import { projectByKey, type Project } from "@/content/portfolio";
+import { projectByKey, serviceFilm, type Project } from "@/content/portfolio";
 import { Process } from "@/components/sections/Process";
+import { FilmSection } from "@/components/portfolio/FilmSection";
 import { ProjectCard } from "@/components/portfolio/Portfolio";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { LeadButton } from "@/components/ui/LeadButton";
@@ -41,6 +42,7 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
   const need = t.contact.form.needs[service.need];
   const home = `/${locale}`;
   const p = pages[locale];
+  const film = serviceFilm[service.key];
   const cases = serviceCases[service.key].map(projectByKey).filter((x): x is Project => !!x);
   const waMessage = `${t.contact.message.greeting} ${locale === "es" ? "Me interesa" : "I'm interested in"}: ${c.title}.`;
 
@@ -124,6 +126,8 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
             </aside>
           </div>
         </section>
+
+        {film && <FilmSection film={film} copy={t.film} eyebrow={c.title} title={t.film.service[film]} locale={locale} />}
 
         {/* ───────────── The cost of waiting ───────────── */}
         <section className="relative bg-mist py-24 sm:py-28">

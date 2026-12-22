@@ -125,9 +125,8 @@ export const en: Dictionary = {
   schools: {
     eyebrow: "Featured · Schools",
     title: "A whole school, on autopilot.",
-    body: "For Santa Cruz Cooperative School we built the entire ecosystem: student information system, Student OS for behavior and support, admissions website and uniform store. See what it solves in 25 seconds.",
+    body: "For Santa Cruz Cooperative School we built the entire ecosystem: student information system, Student OS for behavior and support, admissions website and uniform store. See what it solves in under 30 seconds.",
     cta: "Book a call for your school",
-    filmCaption: "25 s film · no sound",
     pains: [
       { pain: "Twelve tabs to log one tardy", fix: "A referral in two taps, with the SIS's own codes" },
       { pain: "Alerts nobody can explain", fix: "Early warning that tells you why" },
@@ -145,6 +144,12 @@ export const en: Dictionary = {
     play: "Play video",
     pause: "Pause video",
     chapters: "Video chapters",
+    caption: "Film with sound",
+    soundOn: "Sound on",
+    soundOff: "Mute",
+    homeEyebrow: "Watch it in 30 seconds",
+    homeTitle: "This is what we do for your business.",
+    service: { web: "A website that sells, in under 30 seconds.", ai: "Meet your AI receptionist.", systems: "What a business that runs itself looks like." },
   },
   restaurant: {
     eyebrow: "Featured · Restaurants",
@@ -158,7 +163,6 @@ export const en: Dictionary = {
       { title: "Daily close on WhatsApp", body: "Each day's sales, voids and cash, without being at the restaurant." },
     ],
     cta: "Book a free call",
-    filmCaption: "25 s film · no sound",
     projectsTitle: "Restaurant projects, live",
     projectsHint: "Tap one to open it right here",
     closing: {

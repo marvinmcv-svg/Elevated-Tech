@@ -17,6 +17,7 @@ import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeader, Eyebrow } from "@/components/ui/SectionHeader";
+import { FilmSection } from "@/components/portfolio/FilmSection";
 import { ProjectThumb } from "@/components/portfolio/ProjectThumb";
 import { LeadButton } from "@/components/ui/LeadButton";
 import { ArrowRight, ArrowUpRight, Check } from "@/components/ui/Icons";
@@ -40,6 +41,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Hero copy={L.hero} needs={needs} locale={locale} />
       <Stats stats={L.stats} />
       <Marquee items={L.marquee} />
+
+      <FilmSection film="brand" copy={t.film} eyebrow={t.film.homeEyebrow} title={t.film.homeTitle} locale={locale} />
 
       {/* The deal */}
       <section className="relative bg-white py-24 sm:py-32">

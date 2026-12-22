@@ -570,35 +570,90 @@ export const projects: Project[] = [
 
 export const projectByKey = (key: string) => projects.find((p) => p.key === key);
 
-/** The narrated films (rendered with HyperFrames) for the featured sections. */
+/** The launch films (sources in films/launch). Chapter times come from the <film>.json that render.mjs writes. */
 export const films = {
-  schools: {
-    src: { es: "/media/films/schools-es.mp4", en: "/media/films/schools-en.mp4" },
-    poster: { es: "/media/films/schools-es.webp", en: "/media/films/schools-en.webp" },
-    duration: 25,
+  brand: {
+    src: { es: "/media/films/brand-es.mp4", en: "/media/films/brand-en.mp4" },
+    poster: { es: "/media/films/brand-es.webp", en: "/media/films/brand-en.webp" },
+    duration: 31.68,
     chapters: [
       { at: 0, label: { es: "El problema", en: "The problem" } },
-      { at: 5, label: { es: "Todo el alumno", en: "The whole student" } },
-      { at: 11, label: { es: "Dos toques", en: "Two taps" } },
-      { at: 16.2, label: { es: "Ecosistema", en: "Ecosystem" } },
-      { at: 20.8, label: { es: "Resultado", en: "Result" } },
+      { at: 4.14, label: { es: "Quiénes somos", en: "Who we are" } },
+      { at: 7.98, label: { es: "Webs y tiendas", en: "Websites and stores" } },
+      { at: 11.82, label: { es: "Recepcionista con IA", en: "AI receptionist" } },
+      { at: 15.66, label: { es: "Apps y sistemas", en: "Apps and systems" } },
+      { at: 19.5, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 23.34, label: { es: "La oferta", en: "The offer" } },
     ],
-    projects: ["sccs-student-os", "sccs-sis", "sccs-website", "sccs-store", "acs-calvert"],
+  },
+  web: {
+    src: { es: "/media/films/web-es.mp4", en: "/media/films/web-en.mp4" },
+    poster: { es: "/media/films/web-es.webp", en: "/media/films/web-en.webp" },
+    duration: 26.88,
+    chapters: [
+      { at: 0, label: { es: "El problema", en: "The problem" } },
+      { at: 4.14, label: { es: "Antes y después", en: "Before and after" } },
+      { at: 8.94, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 14.7, label: { es: "Las cuentas", en: "The math" } },
+      { at: 18.54, label: { es: "La oferta", en: "The offer" } },
+    ],
+  },
+  ai: {
+    src: { es: "/media/films/ai-es.mp4", en: "/media/films/ai-en.mp4" },
+    poster: { es: "/media/films/ai-es.webp", en: "/media/films/ai-en.webp" },
+    duration: 28.8,
+    chapters: [
+      { at: 0, label: { es: "El problema", en: "The problem" } },
+      { at: 5.1, label: { es: "Conoce a El-IAs", en: "Meet El-IAs" } },
+      { at: 8.94, label: { es: "Míralo trabajar", en: "Watch it work" } },
+      { at: 16.62, label: { es: "Cualquier idioma", en: "Any language" } },
+      { at: 20.46, label: { es: "Ya trabajan", en: "Already built" } },
+    ],
+  },
+  systems: {
+    src: { es: "/media/films/systems-es.mp4", en: "/media/films/systems-en.mp4" },
+    poster: { es: "/media/films/systems-es.webp", en: "/media/films/systems-en.webp" },
+    duration: 28.8,
+    chapters: [
+      { at: 0, label: { es: "El problema", en: "The problem" } },
+      { at: 4.14, label: { es: "Cómo funciona", en: "How it works" } },
+      { at: 10.86, label: { es: "Tu sistema", en: "Your system" } },
+      { at: 15.66, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 20.46, label: { es: "La oferta", en: "The offer" } },
+    ],
   },
   restaurants: {
     src: { es: "/media/films/restaurants-es.mp4", en: "/media/films/restaurants-en.mp4" },
     poster: { es: "/media/films/restaurants-es.webp", en: "/media/films/restaurants-en.webp" },
-    duration: 25,
+    duration: 31.68,
     chapters: [
-      { at: 0, label: { es: "El problema", en: "The problem" } },
-      { at: 5, label: { es: "Mesero", en: "Waiter" } },
-      { at: 10.8, label: { es: "Cocina", en: "Kitchen" } },
-      { at: 15.8, label: { es: "Cierre", en: "Daily close" } },
-      { at: 20.6, label: { es: "Resultado", en: "Result" } },
+      { at: 0, label: { es: "Las cuentas", en: "The math" } },
+      { at: 4.14, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 7.98, label: { es: "La cocina", en: "The kitchen" } },
+      { at: 13.74, label: { es: "Míralo trabajar", en: "Watch it work" } },
+      { at: 19.5, label: { es: "El cierre", en: "Closing time" } },
+      { at: 23.34, label: { es: "La oferta", en: "The offer" } },
     ],
     projects: ["restobar-os", "fogo-de-chao", "don-corte-fino"],
   },
+  schools: {
+    src: { es: "/media/films/schools-es.mp4", en: "/media/films/schools-en.mp4" },
+    poster: { es: "/media/films/schools-es.webp", en: "/media/films/schools-en.webp" },
+    duration: 27.84,
+    chapters: [
+      { at: 0, label: { es: "El problema", en: "The problem" } },
+      { at: 4.14, label: { es: "Un reporte", en: "One report" } },
+      { at: 9.9, label: { es: "Alertas", en: "Alerts" } },
+      { at: 14.7, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 19.5, label: { es: "La oferta", en: "The offer" } },
+    ],
+    projects: ["sccs-student-os", "sccs-sis", "sccs-website", "sccs-store", "acs-calvert"],
+  },
 } as const;
+export type FilmKey = keyof typeof films;
+
+/** Which film opens each service page. */
+export const serviceFilm: Partial<Record<string, "web" | "ai" | "systems">> = { web: "web", ux: "web", ai: "ai", automation: "systems", apps: "systems", systems: "systems" };
 
 /* ───────────── Real screenshots (captured by scripts/screenshots.cjs) ───────────── */
 const shotIndex = shots as Record<string, string[] | undefined>;

@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Geist;src:url(/fonts/Geist-Variable.woff2);font-weight:100 900}@font-face{font-family:GeistMono;src:url(/fonts/GeistMono-Variable.woff2);font-weight:100 900}</style>
+<script type="module">
+import { films } from "/films.js"; import { renderFrame, setScale } from "/lib.js";
+const q = new URLSearchParams(location.search), f = films[q.get("film")], S = +q.get("scale") || 1; setScale(S);
+const names = "helibol don-corte-fino restobar-os haras-la-alhambra fogo-de-chao spc sccs-store firu-walk fuerzaflow acs-calvert sccs-student-os bloom sccs-website sccs-sis restobar-os-m fuerzaflow-m sccs-student-os-m don-corte-fino-m fogo-de-chao-m helibol-m haras-la-alhambra-m".split(" ");
+const crop = { "don-corte-fino": [30, 0, 1136, 750] }; // that capture smears at both edges
+const load = async (u, c = []) => createImageBitmap(await (await fetch(u)).blob(), ...c);
+window.ready = (async () => {
+  await Promise.all(["400 20px Geist", "600 20px Geist", "800 20px Geist", "500 20px GeistMono"].map((x) => document.fonts.load(x, "Aé¿")));
+  const img = {}; await Promise.all([...names.map(async (n) => (img[n] = await load(`/projects/${n}.webp`, crop[n]))), (async () => (img.elias = await load("/robot/elias-avatar.webp")))()]);
+  f.init(q.get("lang") || "es", img); return f.info();
+})();
+window.frames = async (from, to, fps) => { let sent; for (let i = from; i < to; i++) { const d = await renderFrame(f, i / fps, fps); await sent; sent = fetch("/frame", { method: "POST", body: new Blob([d]) }); } await sent; };
+</script>

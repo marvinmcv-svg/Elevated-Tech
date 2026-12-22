@@ -9,7 +9,7 @@ import { LeadButton } from "@/components/ui/LeadButton";
 import { FilmPlayer } from "@/components/portfolio/FilmPlayer";
 import { ProjectStrip } from "@/components/portfolio/ProjectStrip";
 
-/** Featured case: the school ecosystem, explained by a HyperFrames film. */
+/** Featured case: the school ecosystem, explained by its launch film. */
 export function Schools({ copy, film, locale, need , crumbs }: { copy: Dictionary["schools"]; film: Dictionary["film"]; locale: Locale; need: string; crumbs?: [string, string][] }) {
   return (
     <section id="colegios" className={cn("relative overflow-hidden bg-white pb-24 sm:pb-32", crumbs ? "pt-28 lg:pt-36" : "pt-24 sm:pt-32")}>
@@ -31,7 +31,7 @@ export function Schools({ copy, film, locale, need , crumbs }: { copy: Dictionar
         </div>
 
         <div data-reveal className="mt-12 sm:mt-16">
-          <FilmPlayer film={films.schools} locale={locale} id="film-schools" labels={{ ...film, caption: copy.filmCaption }} />
+          <FilmPlayer film={films.schools} locale={locale} id="film-schools" labels={film} />
         </div>
 
         {/* pain → fix */}

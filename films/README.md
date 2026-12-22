@@ -1,22 +1,31 @@
-# Featured films (HyperFrames)
+# Launch films
 
-The two videos in the "Destacado" sections (`public/media/films/`) are rendered from these HTML compositions with [HyperFrames](https://www.npmjs.com/package/hyperframes). Each one is bilingual: the `lang` variable picks the copy.
+Six films with sound, each in Spanish and English: `brand`, `web`, `ai`, `systems`, `restaurants`, `schools`. Every one follows the same sales script: the problem, what we build shown working, real projects, the offer, and how to reach us.
 
-Re-render after editing a composition (needs Node 22+ and FFmpeg):
+| File (`films/launch/`) | What it does |
+| --- | --- |
+| `films.js` | The six scripts: copy (ES + EN), scenes, timing and sound cues. **Edit this to change a film.** |
+| `kit.js` | Reusable pieces: headlines, phones, browser windows, chats, cards, scene transitions, closing card |
+| `lib.js` | Drawing basics and the frame renderer (real motion blur) |
+| `audio.py` | Writes the music (125 BPM) and the effects from each film's cues, mastered to -14 LUFS. No samples, nothing to license |
+| `robot.mjs` | Films the site's 3D robot, El Camba, as transparent frames |
+| `render.mjs` | Renders a film to MP4 |
+
+## Render
+
+Needs Node 22+, Playwright's Chromium, FFmpeg, Python 3 with `numpy` and `scipy`, and the Geist font files (`npm pack geist`; point `GEIST_FONTS` at its `dist/fonts`).
 
 ```bash
-cd films/schools            # or films/restaurants
-mkdir -p assets && cp ../../node_modules/gsap/dist/gsap.min.js assets/
-npx hyperframes@0.8.229 render . -o ../out/schools-es.mp4 --variables '{"lang":"es"}'
-npx hyperframes@0.8.229 render . -o ../out/schools-en.mp4 --variables '{"lang":"en"}'
+cd films/launch
+node robot.mjs robot                            # once, or after changing the robot
+node render.mjs web es ../out/web-es.mp4        # 1080p60; add --scale 2 for 4K
+node render.mjs web es ../out/stills --stills 2,8,14
 ```
 
-Then compress for the web and refresh the posters:
+Then make the web version and its poster:
 
 ```bash
-ffmpeg -i ../out/schools-es.mp4 -an -vf scale=1280:-2 -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart ../../public/media/films/schools-es.mp4
-ffmpeg -i ../out/schools-es.mp4 -an -vf scale=1280:-2 -c:v libvpx-vp9 -b:v 0 -crf 40 ../../public/media/films/schools-es.webm
-ffmpeg -ss 3.9 -i ../out/schools-es.mp4 -frames:v 1 -vf scale=1280:-2 ../../public/media/films/schools-es.webp
+ffmpeg -i ../out/web-es.mp4 -c:v libx264 -crf 25 -preset slow -c:a aac -b:a 160k -movflags +faststart ../../public/media/films/web-es.mp4
 ```
 
-Chapter times shown under each video live in `src/content/portfolio.ts` (`films`); keep them in step with the scene starts here.
+Each render also writes `<film>.json` with the length and chapter times. If they change, copy them into `films` in `src/content/portfolio.ts`.

@@ -126,9 +126,8 @@ export const es = {
   schools: {
     eyebrow: "Destacado · Colegios",
     title: "Un colegio entero, en piloto automático.",
-    body: "Para Santa Cruz Cooperative School construimos todo el ecosistema: sistema académico, Student OS para conducta y apoyo, web de admisiones y tienda de uniformes. Mira en 25 segundos qué problema resuelve.",
+    body: "Para Santa Cruz Cooperative School construimos todo el ecosistema: sistema académico, Student OS para conducta y apoyo, web de admisiones y tienda de uniformes. Mira en menos de 30 segundos qué problema resuelve.",
     cta: "Agenda una llamada para tu colegio",
-    filmCaption: "Video de 25 s · sin sonido",
     pains: [
       { pain: "Doce pestañas para registrar un atraso", fix: "Un reporte en dos toques, con los mismos códigos del SIS" },
       { pain: "Alertas que nadie sabe explicar", fix: "Alertas tempranas que dicen el porqué" },
@@ -146,6 +145,12 @@ export const es = {
     play: "Reproducir video",
     pause: "Pausar video",
     chapters: "Capítulos del video",
+    caption: "Video con sonido",
+    soundOn: "Activar sonido",
+    soundOff: "Silenciar",
+    homeEyebrow: "Míralo en 30 segundos",
+    homeTitle: "Esto es lo que hacemos por tu negocio.",
+    service: { web: "Una web que vende, en menos de 30 segundos.", ai: "Conoce a tu recepcionista con IA.", systems: "Así se ve un negocio que trabaja solo." },
   },
   restaurant: {
     eyebrow: "Destacado · Restaurantes",
@@ -159,7 +164,6 @@ export const es = {
       { title: "Cierre en tu WhatsApp", body: "Ventas, anulaciones y caja de cada día, sin estar en el local." },
     ],
     cta: "Agenda una llamada gratis",
-    filmCaption: "Video de 25 s · sin sonido",
     projectsTitle: "Proyectos para restaurantes, en vivo",
     projectsHint: "Toca uno para abrirlo aquí mismo",
     closing: {
