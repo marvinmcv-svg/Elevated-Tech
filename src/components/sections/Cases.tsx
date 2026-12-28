@@ -19,7 +19,7 @@ const LOOK: Record<string, { bg: string; fg: string; disc: string; a: string; b:
   "bubble-tea-house": { bg: "#ff8fab", fg: "#07100b", disc: "#ffb0c4", a: "#37e07a", b: "#d6336c", icon: "cup" },
   flow: { bg: "#22e55c", fg: "#07100b", disc: "#66f08f", a: "#07100b", b: "#ffd21f", icon: "bolt" },
   "burger-match": { bg: "#ffe600", fg: "#07100b", disc: "#fff26b", a: "#e01f2d", b: "#07100b", icon: "burger" },
-  aviator: { bg: "#3f5426", fg: "#ffffff", disc: "#557034", a: "#f2c230", b: "#ff7a1a", icon: "globe" },
+  aviator: { bg: "#2ec4ff", fg: "#07100b", disc: "#74d9ff", a: "#ffd21f", b: "#ff7a1a", icon: "globe" },
   novafit: { bg: "#ffb400", fg: "#07100b", disc: "#ffca4d", a: "#07100b", b: "#1557ff", icon: "heart" },
 };
 

@@ -28,7 +28,7 @@ const SITES = {
   "flow": ["FLOW", { bg: "#0b6b34", hi: "#8dffb9", s: ["#128244", "#22e55c", "#ffd21f"] }, L("Marca, latas y web", "Brand, cans and website"), L("Un color por sabor, de la lata a la pantalla.", "One color per flavor, from the can to the screen.")],
   "pollos-el-solar": ["Pollos El Solar", { bg: "#c8201b", hi: "#ffc91f", s: ["#dc342d", "#ffc91f", "#ff7a1a"] }, L("Pedidos sin comisión de apps", "Orders with no app commission"), L("Cada pedido va a la sucursal más cercana.", "Each order goes to the nearest branch.")],
   "burger-match": ["Burger Match", { bg: "#ffe600", dk: "#5b3df5", ac: "#ffe600", fg: INK, hi: "#c4162a", sub: "rgba(7,16,11,.82)", s: ["#fff04d", "#ff4f9a", "#111111"] }, L("Todo el pedido en una pantalla", "The whole order on one screen"), L("Sale directo al WhatsApp de la sucursal correcta.", "It goes straight to the right branch's WhatsApp.")],
-  "aviator": ["Aviator", { bg: "#3f5426", hi: "#f2c230", s: ["#51692f", "#f2c230", "#ff7a1a"] }, L("El menú es un tablero de salidas", "The menu is a departures board"), L("Y tu pedido, un pase de abordaje.", "And your order is a boarding pass.")],
+  "aviator": ["Aviator", { bg: "#1267e8", hi: "#ffd21f", s: ["#3d87f5", "#ffd21f", "#ff7a1a"] }, L("El menú es un tablero de salidas", "The menu is a departures board"), L("Y tu pedido, un pase de abordaje.", "And your order is a boarding pass.")],
   "novafit": ["NovaFit", { bg: "#1557ff", hi: "#ffd21f", s: ["#3470ff", "#ffb400", "#ff6aa9"] }, L("Siete sucursales, siete disciplinas", "Seven branches, seven disciplines"), L("La próxima clase, a la vista. Reservas por WhatsApp.", "The next class in plain sight. Book on WhatsApp.")],
 };
 const siteTheme = (k) => ({ ...THEMES.violet, ...SITES[k][1] });
