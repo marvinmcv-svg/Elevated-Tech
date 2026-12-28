@@ -45,7 +45,7 @@ Copy for the inner pages is in **`src/content/pages.ts`**. Which projects appear
 
 ## Project screenshots
 
-Thumbnails and case-study images are real screenshots of each live site (`public/projects/<key>.webp` desktop, `<key>-m.webp` phone), listed in `src/content/screenshots.json`. Until a project has one, it shows the illustrated cover. They are captured by the **Project screenshots** GitHub Action (`.github/workflows/screenshots.yml` → `scripts/screenshots.cjs`), which runs automatically when any `portfolio*.ts` changes and can be run by hand (Actions → Project screenshots → Run workflow, optionally with specific project keys). It commits the images back to the branch, which redeploys the site.
+Thumbnails and case-study images are real screenshots of each live site (`public/projects/<key>.webp` desktop, `<key>-m.webp` phone), listed in `src/content/screenshots.json`. Until a project has one, it shows the illustrated cover. They are captured by the **Project screenshots** GitHub Action (`.github/workflows/screenshots.yml` → `scripts/screenshots.cjs`), which captures projects without images when any `portfolio*.ts` changes and can be run by hand (Actions → Project screenshots → Run workflow, optionally with specific project keys). It commits the images back to the branch, which redeploys the site.
 
 ## Tests
 

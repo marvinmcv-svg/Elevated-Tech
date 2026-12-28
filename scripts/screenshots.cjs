@@ -17,8 +17,11 @@ const sharp = require("sharp");
 const root = path.join(__dirname, "..");
 const src = ["portfolio-new.ts", "portfolio-recent.ts", "portfolio.ts"].map((f) => fs.readFileSync(path.join(root, "src/content", f), "utf8")).join("\n");
 const all = [...src.matchAll(/key: "([^"]+)",\s*name: "[^"]+",\s*url: "([^"]+)"/g)].map((m) => ({ key: m[1], url: m[2] }));
-const only = process.argv.slice(2);
-const list = only.length ? all.filter((p) => only.includes(p.key)) : all;
+// `--missing`: only projects that still lack a desktop or phone shot.
+const missing = process.argv.includes("--missing");
+const only = process.argv.slice(2).filter((a) => a !== "--missing");
+const hasShot = (key) => ["", "-m"].every((s) => fs.existsSync(path.join(root, `public/projects/${key}${s}.webp`)));
+const list = all.filter((p) => (only.length ? only.includes(p.key) : true) && !(missing && hasShot(p.key)));
 
 const outDir = path.join(root, "public/projects");
 const manifestPath = path.join(root, "src/content/screenshots.json");
