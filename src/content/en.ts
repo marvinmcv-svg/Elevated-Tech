@@ -1,4 +1,5 @@
 import type { Dictionary } from "./es";
+import { liveCount } from "./portfolio";
 
 /** English copy. Same structure as es.ts. */
 export const en: Dictionary = {
@@ -82,7 +83,7 @@ export const en: Dictionary = {
   },
   stats: [
     { value: 3, suffix: "", label: "Bolivian cities we already serve" },
-    { value: 17, suffix: "", label: "live projects you can visit" },
+    { value: liveCount, suffix: "", label: "live projects you can visit" },
     { value: 6, prefix: "2–", suffix: " wks", label: "typical delivery time" },
     { value: 100, suffix: "%", label: "of the code and design is yours" },
   ],

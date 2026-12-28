@@ -11,7 +11,7 @@ on:
         default: ""
   push:
     paths:
-      - "src/content/portfolio.ts"
+      - "src/content/portfolio*.ts"
       - "scripts/screenshots.cjs"
       - ".github/workflows/screenshots.yml"
 

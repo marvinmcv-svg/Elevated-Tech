@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- plain Node script run outside the app */
 /**
- * Captures a real screenshot of every live project in src/content/portfolio.ts:
+ * Captures a real screenshot of every live project in src/content/portfolio*.ts:
  *   public/projects/<key>.webp     desktop, 1440×900 viewport, saved 1200px wide
  *   public/projects/<key>-m.webp   phone, 390×844 @2x, saved 520px wide
  * and writes src/content/screenshots.json (which keys have which shots), so the site only
@@ -15,7 +15,7 @@ const { chromium } = require("playwright");
 const sharp = require("sharp");
 
 const root = path.join(__dirname, "..");
-const src = fs.readFileSync(path.join(root, "src/content/portfolio.ts"), "utf8");
+const src = ["portfolio-new.ts", "portfolio-recent.ts", "portfolio.ts"].map((f) => fs.readFileSync(path.join(root, "src/content", f), "utf8")).join("\n");
 const all = [...src.matchAll(/key: "([^"]+)",\s*name: "[^"]+",\s*url: "([^"]+)"/g)].map((m) => ({ key: m[1], url: m[2] }));
 const only = process.argv.slice(2);
 const list = only.length ? all.filter((p) => only.includes(p.key)) : all;
@@ -52,7 +52,15 @@ const VARIANTS = [
         await page.goto(p.url, { waitUntil: "networkidle", timeout: 45000 }).catch(() => page.waitForLoadState("load"));
         // A paused or broken site must not replace the good screenshot we already have.
         if (status < 200 || status >= 400) throw new Error(`the site answered ${status || "nothing"}, keeping the existing image`);
-        await page.waitForTimeout(3500); // intro animations, fonts, hero video poster
+        // Age gates and cookie notices would hide the page itself.
+        await page
+          .getByRole("button", { name: /^(s[ií], soy mayor|aceptar|solo lo esencial|entendido)$/i })
+          .first()
+          .click({ timeout: 1500 })
+          .catch(() => {});
+        await page.waitForTimeout(5000); // intro animations, fonts, hero video poster
+        const text = await page.evaluate(() => document.body.innerText.slice(0, 2000));
+        if (/temporarily paused|DEPLOYMENT_PAUSED|Internal Server Error|Application error|setup-required/i.test(text + page.url())) throw new Error("error page, keeping the existing image");
         await page.evaluate(() => window.scrollTo(0, 0));
         const png = await page.screenshot({ type: "png" });
         await sharp(png).resize({ width: v.width }).webp({ quality: 74, effort: 6 }).toFile(path.join(outDir, `${p.key}${v.suffix}.webp`));

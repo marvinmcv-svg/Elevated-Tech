@@ -1,4 +1,5 @@
 import type { Dictionary } from "./es";
+import { aiProjects, liveCount } from "./portfolio";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -53,7 +54,7 @@ const es: Landing = {
   meta: {
     title: "Elevated Tech | Webs, tiendas, apps e IA que se pagan solas",
     description:
-      "Webs, tiendas online, recepcionistas con IA, apps y sistemas que responden a tus clientes en segundos, los agendan y les cobran. 17 proyectos en vivo. Agenda una llamada gratis de 20 minutos.",
+      `Webs, tiendas online, recepcionistas con IA, apps y sistemas que responden a tus clientes en segundos, los agendan y les cobran. ${liveCount} proyectos en vivo. Agenda una llamada gratis de 20 minutos.`,
   },
   hero: {
     tablist: "Lo que hacemos",
@@ -108,8 +109,8 @@ const es: Landing = {
     ],
   },
   stats: [
-    { value: 17, suffix: "", label: "proyectos en vivo que puedes visitar hoy" },
-    { value: 14, suffix: "", label: "asistentes con IA respondiendo ahora mismo" },
+    { value: liveCount, suffix: "", label: "proyectos en vivo que puedes visitar hoy" },
+    { value: aiProjects.length, suffix: "", label: "asistentes con IA respondiendo ahora mismo" },
     { value: 5, prefix: "2–", suffix: " sem", label: "para lanzar una web o tienda" },
     { value: 0, suffix: "%", label: "de comisión sobre tus ventas" },
   ],
@@ -143,7 +144,7 @@ const es: Landing = {
     how: "Cómo lo hicimos",
     result: "El resultado",
     caseLink: "Ver el caso completo",
-    all: "Ver los 17 proyectos",
+    all: "Ver los {n} proyectos",
     items: [
       {
         key: "restobar-os",
@@ -195,12 +196,12 @@ const es: Landing = {
     body: "Estás durmiendo. Tu recepcionista con IA acaba de responder una pregunta de precio, reservar una mesa y mandar un cliente listo a tu WhatsApp. Conoce tus precios, tu stock y tus horarios, habla el idioma del cliente y te pasa la conversación cuando corresponde.",
     cta: "Quiero una IA para mi negocio",
     items: [
-      { name: "HattorIA", business: "Hattori", url: "https://hattori-rose.vercel.app/", does: "Toma el pedido completo, sugiere combos para el grupo y lo manda al WhatsApp de la cocina." },
-      { name: "Rosar-IA", business: "Hoteles Rosario", url: "https://rosario-hotels.vercel.app/", does: "Un conserje 24/7 para cuatro hoteles: habitaciones, precios y traslados." },
-      { name: "Pollit-IA", business: "Chicken's Kingdom", url: "https://chickens-kingdom.vercel.app/", does: "Arma el pedido en un chat y lo manda a la sucursal correcta." },
-      { name: "Rio-IA", business: "Pizza Río", url: "https://pizza-rio-orpin.vercel.app/", does: "Toma pedidos para una cadena de pizzas de 21 sucursales." },
-      { name: "Kleber", business: "Bencar", url: "https://bencar-store.vercel.app/", does: "Responde “¿es original?” y “¿lo tienes en azul?” con el catálogo en vivo." },
-      { name: "Spirit", business: "Haras La Alhambra", url: "https://haras-la-alhambra.vercel.app/", does: "Responde sobre líneas de sangre, clases y visitas a cualquier hora." },
+      { name: "Tío Kiky", business: "Pollos Kiky", url: "https://pollos-kiky.marvinmcv.workers.dev/", does: "Sabe la promo de hoy, resuelve dudas y ayuda a pedir en 12 sucursales." },
+      { name: "Akira", business: "Varric Ads", url: "https://varric-ads.marvinmcv.workers.dev/", does: "La recepcionista de una agencia: atiende cada lead mientras el equipo duerme." },
+      { name: "Sol", business: "Pollos El Solar", url: "https://pollos-el-solar.marvinmcv.workers.dev/", does: "Toma pedidos para una cadena de 14 sucursales, sin comisión de apps." },
+      { name: "Rosar-IA", business: "Hoteles Rosario", url: "https://rosario-hotels.marvinmcv.workers.dev/", does: "Un conserje 24/7 para cuatro hoteles: habitaciones, precios y traslados." },
+      { name: "Kleber", business: "Bencar", url: "https://bencar-store.marvinmcv.workers.dev/", does: "Responde “¿es original?” y “¿lo tienes en azul?” con el catálogo en vivo." },
+      { name: "Spirit", business: "Haras La Alhambra", url: "https://haras-la-alhambra.marvinmcv.workers.dev/", does: "Responde sobre líneas de sangre, clases y visitas a cualquier hora." },
     ],
   },
   offer: {
@@ -307,7 +308,7 @@ const en: Landing = {
   meta: {
     title: "Elevated Tech | Websites, stores, apps and AI that pay for themselves",
     description:
-      "Websites, online stores, AI receptionists, apps and systems that answer customers in seconds, book them and take their money. 17 live projects. Book a free 20-minute call.",
+      `Websites, online stores, AI receptionists, apps and systems that answer customers in seconds, book them and take their money. ${liveCount} live projects. Book a free 20-minute call.`,
   },
   hero: {
     tablist: "What we do",
@@ -362,8 +363,8 @@ const en: Landing = {
     ],
   },
   stats: [
-    { value: 17, suffix: "", label: "live projects you can visit today" },
-    { value: 14, suffix: "", label: "AI assistants answering right now" },
+    { value: liveCount, suffix: "", label: "live projects you can visit today" },
+    { value: aiProjects.length, suffix: "", label: "AI assistants answering right now" },
     { value: 5, prefix: "2–", suffix: " wk", label: "to launch a site or store" },
     { value: 0, suffix: "%", label: "commission on your sales" },
   ],
@@ -397,7 +398,7 @@ const en: Landing = {
     how: "How we did it",
     result: "The result",
     caseLink: "See the full case",
-    all: "See all 17 projects",
+    all: "See all {n} projects",
     items: [
       {
         key: "restobar-os",
@@ -449,12 +450,12 @@ const en: Landing = {
     body: "You're asleep. Your AI receptionist just answered a price question, booked a table and sent a warm lead to your WhatsApp. It knows your prices, stock and hours, speaks your customer's language, and hands the conversation to you the moment it should.",
     cta: "I want an AI for my business",
     items: [
-      { name: "HattorIA", business: "Hattori", url: "https://hattori-rose.vercel.app/", does: "Takes the full order, suggests combos for the group and sends it to the kitchen's WhatsApp." },
-      { name: "Rosar-IA", business: "Hoteles Rosario", url: "https://rosario-hotels.vercel.app/", does: "A 24/7 concierge for four hotels: rooms, prices and transfers." },
-      { name: "Pollit-IA", business: "Chicken's Kingdom", url: "https://chickens-kingdom.vercel.app/", does: "Builds the order in a chat and sends it to the right branch." },
-      { name: "Rio-IA", business: "Pizza Río", url: "https://pizza-rio-orpin.vercel.app/", does: "Takes orders for a 21-branch pizza chain." },
-      { name: "Kleber", business: "Bencar", url: "https://bencar-store.vercel.app/", does: "Answers “is it original?” and “do you have it in blue?” from the live catalog." },
-      { name: "Spirit", business: "Haras La Alhambra", url: "https://haras-la-alhambra.vercel.app/", does: "Answers questions about bloodlines, lessons and visits at any hour." },
+      { name: "Tío Kiky", business: "Pollos Kiky", url: "https://pollos-kiky.marvinmcv.workers.dev/", does: "Knows today's deal, answers questions and helps people order across 12 branches." },
+      { name: "Akira", business: "Varric Ads", url: "https://varric-ads.marvinmcv.workers.dev/", does: "An agency's receptionist: she looks after every lead while the team sleeps." },
+      { name: "Sol", business: "Pollos El Solar", url: "https://pollos-el-solar.marvinmcv.workers.dev/", does: "Takes orders for a 14-branch chain, with no app commission." },
+      { name: "Rosar-IA", business: "Hoteles Rosario", url: "https://rosario-hotels.marvinmcv.workers.dev/", does: "A 24/7 concierge for four hotels: rooms, prices and transfers." },
+      { name: "Kleber", business: "Bencar", url: "https://bencar-store.marvinmcv.workers.dev/", does: "Answers “is it original?” and “do you have it in blue?” from the live catalog." },
+      { name: "Spirit", business: "Haras La Alhambra", url: "https://haras-la-alhambra.marvinmcv.workers.dev/", does: "Answers questions about bloodlines, lessons and visits at any hour." },
     ],
   },
   offer: {

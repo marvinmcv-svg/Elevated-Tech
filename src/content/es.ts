@@ -1,3 +1,5 @@
+import { liveCount } from "./portfolio";
+
 /**
  * Spanish copy (default language). Written natively for a Bolivian audience — not a translation.
  * Keep the shape identical to en.ts (the Dictionary type enforces it).
@@ -83,7 +85,7 @@ export const es = {
   },
   stats: [
     { value: 3, suffix: "", label: "ciudades de Bolivia donde ya trabajamos" },
-    { value: 17, suffix: "", label: "proyectos en vivo que puedes visitar" },
+    { value: liveCount, suffix: "", label: "proyectos en vivo que puedes visitar" },
     { value: 6, prefix: "2–", suffix: " sem", label: "tiempo típico de entrega" },
     { value: 100, suffix: "%", label: "del código y diseño es tuyo" },
   ],

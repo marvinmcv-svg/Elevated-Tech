@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { pages } from "@/content/pages";
-import { projects } from "@/content/portfolio";
+import { liveCount, projects } from "@/content/portfolio";
 import { isLocale } from "@/lib/i18n";
 import { breadcrumbLd, JsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -28,12 +28,12 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
       <PageHero
         crumbs={[[p.breadcrumbHome, home], [copy.eyebrow, ""]]}
         eyebrow={copy.eyebrow}
-        title={copy.title.replace("{n}", String(projects.length))}
+        title={copy.title.replace("{n}", String(liveCount))}
         body={copy.body}
         aside={
           <p data-reveal className="flex items-baseline gap-3 lg:justify-end lg:pb-2">
-            <span data-count={projects.length} className="text-7xl font-semibold tracking-[-0.05em] text-ink sm:text-8xl">
-              {projects.length}
+            <span data-count={liveCount} className="text-7xl font-semibold tracking-[-0.05em] text-ink sm:text-8xl">
+              {liveCount}
             </span>
             <span className="max-w-[9rem] text-sm leading-snug text-muted">{copy.countLabel}</span>
           </p>

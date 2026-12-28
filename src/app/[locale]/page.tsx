@@ -82,7 +82,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <SectionHeader eyebrow={L.cases.eyebrow} title={L.cases.title} body={L.cases.body} />
             <div data-reveal className="shrink-0 lg:pb-2">
               <Link href={`${home}/proyectos`} className={buttonClasses("dark", "lg")}>
-                {L.cases.all.replace("17", String(projects.length))}
+                {L.cases.all.replace("{n}", String(projects.length))}
                 <ArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
               </Link>
             </div>
@@ -144,10 +144,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                         {L.cases.caseLink}
                         <ArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
                       </Link>
-                      <a href={pr.url} target="_blank" rel="noopener" className={buttonClasses("ghost", "md")}>
-                        {t.projects.open}
-                        <ArrowUpRight className="size-4" />
-                      </a>
+                      {!pr.offline && (
+                        <a href={pr.url} target="_blank" rel="noopener" className={buttonClasses("ghost", "md")}>
+                          {t.projects.open}
+                          <ArrowUpRight className="size-4" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </li>

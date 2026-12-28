@@ -1,5 +1,24 @@
 {
+  ".gi": [
+    "desktop"
+  ],
   "acs-calvert": [
+    "desktop",
+    "mobile"
+  ],
+  "ame-coffee": [
+    "desktop",
+    "mobile"
+  ],
+  "aviator": [
+    "desktop",
+    "mobile"
+  ],
+  "bencar": [
+    "desktop",
+    "mobile"
+  ],
+  "biguer": [
     "desktop",
     "mobile"
   ],
@@ -7,11 +26,43 @@
     "desktop",
     "mobile"
   ],
+  "bolivia-fitness": [
+    "desktop",
+    "mobile"
+  ],
+  "bubble-tea-house": [
+    "desktop",
+    "mobile"
+  ],
+  "burger-match": [
+    "desktop",
+    "mobile"
+  ],
+  "caudilla": [
+    "desktop",
+    "mobile"
+  ],
+  "chalet-la-suisse": [
+    "desktop",
+    "mobile"
+  ],
+  "chao-arquitectura": [
+    "desktop",
+    "mobile"
+  ],
+  "clinica-rengel": [
+    "desktop",
+    "mobile"
+  ],
   "don-corte-fino": [
     "desktop",
     "mobile"
   ],
-  "fabrizio": [
+  "dyes-grill": [
+    "desktop",
+    "mobile"
+  ],
+  "el-arriero": [
     "desktop",
     "mobile"
   ],
@@ -19,7 +70,15 @@
     "desktop",
     "mobile"
   ],
+  "fabrizio": [
+    "desktop",
+    "mobile"
+  ],
   "firu-walk": [
+    "desktop",
+    "mobile"
+  ],
+  "flow": [
     "desktop",
     "mobile"
   ],
@@ -31,6 +90,10 @@
     "desktop",
     "mobile"
   ],
+  "haciendas-urucu": [
+    "desktop",
+    "mobile"
+  ],
   "haras-la-alhambra": [
     "desktop",
     "mobile"
@@ -39,11 +102,71 @@
     "desktop",
     "mobile"
   ],
+  "hot-burger": [
+    "desktop",
+    "mobile"
+  ],
   "iker-torrico": [
     "desktop",
     "mobile"
   ],
+  "iri-cookies": [
+    "desktop",
+    "mobile"
+  ],
+  "jardin-de-asia": [
+    "desktop",
+    "mobile"
+  ],
+  "macororo": [
+    "desktop",
+    "mobile"
+  ],
+  "money-skills": [
+    "desktop",
+    "mobile"
+  ],
+  "novafit": [
+    "desktop",
+    "mobile"
+  ],
+  "papu-smash": [
+    "desktop",
+    "mobile"
+  ],
+  "pollo-brasil": [
+    "desktop",
+    "mobile"
+  ],
+  "pollos-campeon": [
+    "desktop",
+    "mobile"
+  ],
+  "pollos-el-solar": [
+    "desktop",
+    "mobile"
+  ],
+  "pollos-kiky": [
+    "desktop",
+    "mobile"
+  ],
+  "pollos-pampeno": [
+    "desktop",
+    "mobile"
+  ],
   "restobar-os": [
+    "desktop",
+    "mobile"
+  ],
+  "rosario-hotels": [
+    "desktop",
+    "mobile"
+  ],
+  "rosario-travel": [
+    "desktop",
+    "mobile"
+  ],
+  "sarumadi": [
     "desktop",
     "mobile"
   ],
@@ -64,6 +187,30 @@
     "mobile"
   ],
   "spc": [
+    "desktop",
+    "mobile"
+  ],
+  "tinto": [
+    "desktop",
+    "mobile"
+  ],
+  "ugos-pizza": [
+    "desktop",
+    "mobile"
+  ],
+  "varric-ads": [
+    "desktop",
+    "mobile"
+  ],
+  "ventura-mall": [
+    "desktop",
+    "mobile"
+  ],
+  "wistupiku": [
+    "desktop",
+    "mobile"
+  ],
+  "zapi-piza": [
     "desktop",
     "mobile"
   ]
