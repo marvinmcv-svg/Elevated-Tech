@@ -1,4 +1,12 @@
 import type { Dictionary } from "@/content";
+import { Burst } from "@/components/motion/Shapes";
+
+const TONES = [
+  { bg: "#5b3df5", fg: "#ffffff", pop: "#ffd21f" },
+  { bg: "#ff6aa9", fg: "#07100b", pop: "#1557ff" },
+  { bg: "#2cc8ff", fg: "#07100b", pop: "#ff4f9a" },
+  { bg: "#19e36b", fg: "#07100b", pop: "#ffd21f" },
+];
 
 export function Stats({ stats }: { stats: Dictionary["stats"] }) {
   return (
@@ -8,14 +16,15 @@ export function Stats({ stats }: { stats: Dictionary["stats"] }) {
           <div
             key={i}
             data-reveal
-            className="stat-card spotlight group relative flex flex-col gap-3 overflow-hidden rounded-[1.5rem] p-5 shadow-[0_20px_50px_-35px_rgb(4_86_42/0.45)] sm:p-7"
+            className="group relative isolate flex flex-col gap-3 overflow-hidden rounded-[1.5rem] p-5 sm:p-7"
+            style={{ background: TONES[i % 4].bg, color: TONES[i % 4].fg }}
           >
-            <span aria-hidden="true" className="absolute -right-10 -top-10 size-32 rounded-full bg-brand/10 blur-2xl transition-transform duration-700 group-hover:scale-150" />
-            <dt className="relative order-2 text-sm leading-snug text-ink-soft">{s.label}</dt>
-            <dd className="relative order-1 text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink tabular-nums">
+            <Burst color={TONES[i % 4].pop} className="absolute -right-9 -top-9 -z-10 w-24 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-150 sm:w-32" />
+            <dt className="relative order-2 text-sm font-medium leading-snug">{s.label}</dt>
+            <dd className="relative order-1 text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums">
               {s.prefix}
               <span data-count={s.value}>{s.value}</span>
-              <span className="bg-gradient-to-br from-brand to-brand-ink bg-clip-text text-transparent">{s.suffix}</span>
+              {s.suffix}
             </dd>
           </div>
         ))}

@@ -99,7 +99,7 @@ export function Header({
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
                     "relative rounded-full px-3.5 py-2 text-[14.5px] transition-colors hover:text-ink after:absolute after:inset-x-3.5 after:bottom-1 after:h-px after:origin-left after:bg-brand-ink after:transition-transform after:duration-300 hover:after:scale-x-100",
-                    isActive(item.href) ? "font-medium text-ink after:scale-x-100" : "text-ink-soft after:scale-x-0",
+                    isActive(item.href) ? "font-medium text-ink after:scale-x-100" : "text-ink/85 after:scale-x-0",
                   )}
                 >
                   {item.label}
@@ -116,7 +116,7 @@ export function Header({
           <WhatsAppLink
             location="header"
             ariaLabel={nav.whatsapp}
-            className="grid size-10 place-items-center rounded-full text-ink ring-1 ring-inset ring-line transition hover:bg-brand hover:ring-brand sm:grid"
+            className="grid size-10 place-items-center rounded-full text-ink ring-1 ring-inset ring-ink/20 transition hover:bg-brand hover:ring-brand sm:grid"
           >
             <WhatsApp />
           </WhatsAppLink>
@@ -127,7 +127,7 @@ export function Header({
           </span>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full ring-1 ring-inset ring-line lg:hidden"
+            className="grid size-10 place-items-center rounded-full ring-1 ring-inset ring-ink/20 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? a11y.closeMenu : a11y.openMenu}

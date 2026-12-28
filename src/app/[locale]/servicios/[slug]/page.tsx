@@ -125,7 +125,7 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        {film && <FilmSection film={film} copy={t.film} eyebrow={c.title} title={t.film.service[film]} locale={locale} />}
+        {film && <FilmSection film={film} copy={t.film} eyebrow={c.title} title={t.film.service[film]} locale={locale} tone={service.key === "ai" ? "blue" : "violet"} />}
 
         {/* ───────────── The cost of waiting ───────────── */}
         <section className="relative bg-mist py-24 sm:py-28">

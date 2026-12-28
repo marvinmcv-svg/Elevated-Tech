@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Dictionary } from "@/content";
 import type { Locale } from "@/lib/i18n";
+import { heroColors } from "@/content/hero-colors";
+import { Burst, Dots, Plus, Squiggle } from "@/components/motion/Shapes";
+import { HeroArt } from "./HeroArt";
 import { HeroVisual } from "@/components/three/HeroVisual";
 import { LeadButton } from "@/components/ui/LeadButton";
 import { Pause, Play } from "@/components/ui/Icons";
@@ -22,6 +25,9 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
   const [focusWithin, setFocusWithin] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [cycle, setCycle] = useState(0);
+  const [previous, setPrevious] = useState(0);
+  const [offscreen, setOffscreen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const shared = useRef({ active: 0, pointer: { x: 0, y: 0 } });
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -33,12 +39,19 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
     const onVis = () => setHidden(document.hidden);
     document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
+    // Loops rest while the hero is off screen.
+    const io = new IntersectionObserver(([e]) => setOffscreen(!e.isIntersecting));
+    if (sectionRef.current) io.observe(sectionRef.current);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      io.disconnect();
+    };
   }, []);
 
   const go = useCallback(
     (i: number, source: "user" | "auto" = "user") => {
       const next = (i + slides.length) % slides.length;
+      setPrevious(shared.current.active);
       setActive(next);
       setCycle((c) => c + 1);
       if (source === "user") track(events.heroSlideChange, { slide: next + 1 });
@@ -59,29 +72,43 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
     tabsRef.current[n]?.focus();
   };
 
-  const paused = !playing || hover || focusWithin || hidden;
+  const paused = !playing || hover || focusWithin || hidden || offscreen;
+  const col = heroColors[active];
 
   return (
     <section
       id="top"
       aria-roledescription="carousel"
       aria-label={copy.tablist}
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-white pt-20 lg:pt-24"
+      ref={sectionRef}
+      data-art-idle={offscreen || hidden || undefined}
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-20 lg:pt-24"
+      style={{ backgroundColor: heroColors[previous].bg }}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
-        shared.current.pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-        shared.current.pointer.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+        const x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        const y = ((e.clientY - r.top) / r.height) * 2 - 1;
+        shared.current.pointer.x = x;
+        shared.current.pointer.y = y;
+        if (e.pointerType !== "mouse") return;
+        e.currentTarget.style.setProperty("--px", x.toFixed(3));
+        e.currentTarget.style.setProperty("--py", y.toFixed(3));
       }}
     >
-      {/* Background: technical grid fading out + soft brand glow */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_80%_60%_at_70%_40%,black,transparent_75%)]" />
-      <div aria-hidden="true" className="absolute -right-40 top-10 -z-10 size-[42rem] rounded-full bg-brand/20 blur-[120px]" />
-      <div aria-hidden="true" className="absolute -left-40 bottom-0 -z-10 size-[28rem] rounded-full bg-brand-100 blur-[100px]" />
+      {/* Full-colour backdrop: each slide floods the hero with its own colour and shapes */}
+      <div key={cycle} aria-hidden="true" className={cn("absolute inset-0 -z-10 overflow-hidden", cycle > 0 && "hero-flood")} style={{ backgroundColor: col.bg }}>
+        <div className="mg-drift absolute -right-[14%] top-[52%] size-[min(58rem,150vw)] rounded-full lg:top-[-4%]" style={{ background: col.disc }} />
+        <Burst color={col.b} className="absolute -right-16 top-24 w-36 sm:w-56 lg:-right-20 lg:top-32 lg:w-64" />
+        <div className="mg-drift absolute -left-44 bottom-[16%] hidden size-60 rounded-full lg:block" style={{ background: col.c }} />
+        <Squiggle color={col.b} className="absolute left-[34%] top-24 hidden w-48 lg:block" />
+        <Plus color={col.c} className="absolute bottom-[24%] left-[47%] hidden w-12 lg:block" />
+        <Dots className="absolute bottom-32 right-10 hidden text-ink/35 lg:block" />
+      </div>
 
-      <div className="container-x relative grid flex-1 items-center gap-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-4">
+      <div className="container-x relative grid flex-1 items-center gap-0 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-4">
         {/* Slides */}
         <div
-          className="relative z-10 grid py-6 lg:py-8"
+          className="relative z-10 grid pb-4 pt-3 lg:py-8"
           onPointerEnter={() => setHover(true)}
           onPointerLeave={() => setHover(false)}
           onFocus={() => setFocusWithin(true)}
@@ -107,10 +134,10 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
                 data-first={i === 0 && cycle === 0}
                 className="slide col-start-1 row-start-1"
               >
-                <p data-stagger style={{ "--i": 0 } as React.CSSProperties} className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 py-1.5 pl-2 pr-3.5 text-[13px] font-medium text-ink-soft backdrop-blur">
+                <p data-stagger style={{ "--i": 0 } as React.CSSProperties} className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-2.5 pr-3.5 text-[13px] font-semibold text-ink">
                   <span className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
-                    <span className="relative inline-flex size-2 rounded-full bg-brand" />
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#ff4f9a] opacity-60 motion-reduce:hidden" />
+                    <span className="relative inline-flex size-2 rounded-full bg-[#ff4f9a]" />
                   </span>
                   {s.eyebrow}
                 </p>
@@ -124,20 +151,20 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
                     </span>
                   ))}
                 </Heading>
-                <p data-stagger style={{ "--i": 3 } as React.CSSProperties} className="mt-5 max-w-[34rem] text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl sm:leading-relaxed">
+                <p data-stagger style={{ "--i": 3 } as React.CSSProperties} className="mt-4 max-w-[34rem] sm:mt-5 text-pretty text-lg leading-relaxed text-ink/85 sm:text-xl sm:leading-relaxed">
                   {s.body}
                 </p>
-                <div data-stagger style={{ "--i": 4 } as React.CSSProperties} className="mt-8 flex flex-wrap items-center gap-3">
-                  <LeadButton location={`hero-${i + 1}`} need={needIndex !== undefined ? needs[needIndex] : undefined} size="lg">
+                <div data-stagger style={{ "--i": 4 } as React.CSSProperties} className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
+                  <LeadButton location={`hero-${i + 1}`} need={needIndex !== undefined ? needs[needIndex] : undefined} variant="dark" size="lg">
                     {s.primary}
                   </LeadButton>
-                  <Link href={`/${locale}${s.secondary.href}`} className={buttonClasses("ghost", "lg")}>
+                  <Link href={`/${locale}${s.secondary.href}`} className={buttonClasses("light", "lg")}>
                     {s.secondary.label}
                   </Link>
                 </div>
-                <ul data-stagger style={{ "--i": 5 } as React.CSSProperties} className="mt-8 flex flex-wrap gap-2 [@media(max-height:760px)]:hidden" aria-label={s.eyebrow}>
+                <ul data-stagger style={{ "--i": 5 } as React.CSSProperties} className="mt-8 hidden flex-wrap gap-2 sm:flex sm:[@media(max-height:760px)]:hidden" aria-label={s.eyebrow}>
                   {s.chips.map((c) => (
-                    <li key={c} className="rounded-full bg-mist px-3 py-1.5 font-mono text-[11.5px] uppercase tracking-wider text-ink-soft">
+                    <li key={c} className="rounded-full bg-ink/10 px-3 py-1.5 text-[13px] font-medium text-ink">
                       {c}
                     </li>
                   ))}
@@ -147,17 +174,17 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
           })}
         </div>
 
-        {/* 3D / robot slot. On mobile it sits behind the copy, softened for readability. */}
-        <HeroVisual
-          shared={shared.current}
-          active={active}
-          className="pointer-events-none absolute -right-[38%] -top-6 aspect-square w-[95%] opacity-45 sm:-right-[20%] sm:w-[70%] lg:pointer-events-auto lg:relative lg:right-auto lg:top-auto lg:h-[min(calc(100svh-13rem),44rem)] lg:w-auto lg:max-w-full lg:justify-self-end lg:opacity-100"
-        />
+        {/* El Camba and the pieces around it. Under the copy on phones, beside it on desktop. */}
+        <div className="pointer-events-none relative mx-auto aspect-square w-[min(88%,30rem)] lg:pointer-events-auto lg:mx-0 lg:h-[min(calc(100svh-13rem),44rem)] lg:w-auto lg:max-w-full lg:justify-self-end">
+          <HeroArt locale={locale} active={active} layer="back" />
+          <HeroVisual shared={shared.current} active={active} className="absolute inset-0" />
+          <HeroArt locale={locale} active={active} layer="front" className="z-10" />
+        </div>
       </div>
 
       {/* Slide navigation */}
       <div className="container-x relative z-10 pb-6 lg:pb-8" data-paused={paused}>
-        <div className="flex items-stretch gap-2 border-t border-line pt-4">
+        <div className="flex items-stretch gap-2 border-t-2 border-ink/15 pt-4">
           <div role="tablist" aria-label={copy.tablist} className="-mx-1 flex flex-1 snap-x gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {slides.map((s, i) => {
               const isActive = i === active;
@@ -177,20 +204,20 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
                   onKeyDown={(e) => onTabKey(e, i)}
                   className={cn(
                     "group relative min-w-[8.5rem] flex-1 snap-start rounded-xl px-3 pb-3 pt-2.5 text-left transition-colors duration-300",
-                    isActive ? "bg-mist" : "hover:bg-mist/70",
+                    isActive ? "bg-white" : "hover:bg-white/40",
                   )}
                 >
-                  <span className={cn("block font-mono text-[11px] transition-colors", isActive ? "text-brand-ink" : "text-muted")}>
+                  <span className={cn("block font-mono text-[11px] transition-colors", isActive ? "text-ink" : "text-ink/75")}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className={cn("mt-0.5 block text-sm font-medium transition-colors", isActive ? "text-ink" : "text-ink-soft group-hover:text-ink")}>
+                  <span className={cn("mt-0.5 block text-sm font-medium transition-colors", "text-ink")}>
                     {s.tab}
                   </span>
-                  <span aria-hidden="true" className="absolute inset-x-3 bottom-1.5 h-[2px] overflow-hidden rounded-full bg-line">
+                  <span aria-hidden="true" className="absolute inset-x-3 bottom-1.5 h-[2px] overflow-hidden rounded-full bg-ink/15">
                     {isActive && (
                       <span
                         key={cycle}
-                        className={cn("tab-progress absolute inset-0 rounded-full bg-brand", !playing && "!animate-none ![transform:scaleX(1)]")}
+                        className={cn("tab-progress absolute inset-0 rounded-full bg-ink", !playing && "!animate-none ![transform:scaleX(1)]")}
                         style={{ "--duration": `${DURATION}ms` } as React.CSSProperties}
                         onAnimationEnd={() => go(active + 1, "auto")}
                       />
@@ -204,7 +231,7 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? copy.pause : copy.play}
-            className="grid w-11 shrink-0 place-items-center rounded-xl text-ink-soft transition hover:bg-mist hover:text-ink"
+            className="grid w-11 shrink-0 place-items-center rounded-xl text-ink transition hover:bg-white/50"
           >
             {playing ? <Pause /> : <Play />}
           </button>
