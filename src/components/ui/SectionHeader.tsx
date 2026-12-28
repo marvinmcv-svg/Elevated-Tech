@@ -7,10 +7,10 @@ export function Eyebrow({ children, dark = false }: { children: React.ReactNode;
       data-reveal
       className={cn(
         "inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em]",
-        dark ? "text-brand" : "text-brand-ink",
+        dark ? "text-[#ffe14d]" : "text-ink",
       )}
     >
-      <span aria-hidden="true" className={cn("h-px w-6", dark ? "bg-brand" : "bg-brand-ink")} />
+      <span aria-hidden="true" className={cn("h-1 w-6 rounded-full", dark ? "bg-[#ffe14d]" : "bg-[#ff4f9a]")} />
       {children}
     </p>
   );
@@ -47,7 +47,7 @@ export function SectionHeader({
       {body && (
         <p
           data-reveal
-          className={cn("mt-5 max-w-2xl text-pretty text-lg leading-relaxed", dark ? "text-white/70" : "text-ink-soft", align === "center" && "mx-auto")}
+          className={cn("mt-5 max-w-2xl text-pretty text-lg leading-relaxed", dark ? "text-white/90" : "text-ink-soft", align === "center" && "mx-auto")}
         >
           {body}
         </p>

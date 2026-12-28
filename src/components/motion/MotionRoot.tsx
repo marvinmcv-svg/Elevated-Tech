@@ -79,8 +79,14 @@ export function MotionRoot() {
       ScrollTrigger.batch("[data-reveal]", {
         start: "top 90%",
         once: true,
-        onEnter: (batch) =>
-          gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true }),
+        onEnter: (batch) => {
+          // After a jump (menu link, "get a quote") the batch holds everything skipped on the way:
+          // show that at once, so the stagger only covers what is on screen.
+          const passed = batch.filter((el) => el.getBoundingClientRect().bottom < 0);
+          const seen = batch.filter((el) => !passed.includes(el));
+          if (passed.length) gsap.set(passed, { opacity: 1, y: 0, overwrite: true });
+          if (seen.length) gsap.to(seen, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true });
+        },
       });
 
       // 3. Split headings

@@ -148,8 +148,8 @@ export const en: Dictionary = {
     caption: "Film with sound",
     soundOn: "Sound on",
     soundOff: "Mute",
-    homeEyebrow: "Watch it in 30 seconds",
-    homeTitle: "This is what we do for your business.",
+    homeEyebrow: "Watch it in 36 seconds, sound on",
+    homeTitle: "Your business leaks money every day. Watch us fix it.",
     service: { web: "A website that sells, in under 30 seconds.", ai: "Meet your AI receptionist.", systems: "What a business that runs itself looks like." },
   },
   restaurant: {

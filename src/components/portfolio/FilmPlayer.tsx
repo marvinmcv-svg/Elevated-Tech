@@ -177,13 +177,13 @@ export function FilmPlayer({
           return (
             <li key={c.at}>
               <button type="button" onClick={() => seek(c.at)} className="group/ch w-full py-1.5 text-left" aria-label={c.label[locale]} aria-current={i === active ? "step" : undefined}>
-                <span className={cn("block h-1 overflow-hidden rounded-full", dark ? "bg-white/15" : "bg-ink/10")}>
-                  <span className="block h-full origin-left rounded-full bg-brand" style={{ transform: `scaleX(${i < active ? 1 : i === active ? p : 0})` }} />
+                <span className={cn("block h-1 overflow-hidden rounded-full", dark ? "bg-white/30" : "bg-ink/10")}>
+                  <span className="block h-full origin-left rounded-full" style={{ background: dark ? "#ffd21f" : "#5b3df5", transform: `scaleX(${i < active ? 1 : i === active ? p : 0})` }} />
                 </span>
                 <span
                   className={cn(
                     "mt-2 hidden truncate text-xs font-medium transition-colors sm:block",
-                    i === active ? (dark ? "text-white" : "text-ink") : dark ? "text-white/45 group-hover/ch:text-white/80" : "text-muted group-hover/ch:text-ink",
+                    i === active ? (dark ? "text-white" : "text-ink") : dark ? "text-white/80 group-hover/ch:text-white" : "text-muted group-hover/ch:text-ink",
                   )}
                 >
                   <span className="hidden font-mono xl:inline">{String(i + 1).padStart(2, "0")} · </span>

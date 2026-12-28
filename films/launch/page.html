@@ -2,12 +2,11 @@
 <script type="module">
 import { films } from "/films.js"; import { renderFrame, setScale } from "/lib.js";
 const q = new URLSearchParams(location.search), f = films[q.get("film")], S = +q.get("scale") || 1; setScale(S);
-const names = "helibol don-corte-fino restobar-os haras-la-alhambra fogo-de-chao spc sccs-store firu-walk fuerzaflow acs-calvert sccs-student-os bloom sccs-website sccs-sis restobar-os-m fuerzaflow-m sccs-student-os-m don-corte-fino-m fogo-de-chao-m helibol-m haras-la-alhambra-m".split(" ");
-const crop = { "don-corte-fino": [30, 0, 1136, 750] }; // that capture smears at both edges
-const load = async (u, c = []) => createImageBitmap(await (await fetch(u)).blob(), ...c);
+const names = "helibol restobar-os haras-la-alhambra spc sccs-store fuerzaflow acs-calvert sccs-student-os bloom sccs-website sccs-sis chao-arquitectura clinica-rengel varric-ads pollos-pampeno papu-smash biguer pollo-brasil hot-burger el-arriero restobar-os-m fuerzaflow-m sccs-student-os-m pollos-kiky pollos-kiky-m bubble-tea-house bubble-tea-house-m flow flow-m pollos-el-solar pollos-el-solar-m burger-match burger-match-m aviator aviator-m novafit novafit-m".split(" ");
+const load = async (u) => createImageBitmap(await (await fetch(u)).blob());
 window.ready = (async () => {
   await Promise.all(["400 20px Geist", "600 20px Geist", "800 20px Geist", "500 20px GeistMono"].map((x) => document.fonts.load(x, "Aé¿")));
-  const img = {}; await Promise.all([...names.map(async (n) => (img[n] = await load(`/projects/${n}.webp`, crop[n]))), (async () => (img.elias = await load("/robot/elias-avatar.webp")))()]);
+  const img = {}; await Promise.all([...names.map(async (n) => (img[n] = await load(`/projects/${n}.webp`))), (async () => (img.elias = await load("/robot/elias-avatar.webp")))()]);
   f.init(q.get("lang") || "es", img); return f.info();
 })();
 window.frames = async (from, to, fps) => { let sent; for (let i = from; i < to; i++) { const d = await renderFrame(f, i / fps, fps); await sent; sent = fetch("/frame", { method: "POST", body: new Blob([d]) }); } await sent; };

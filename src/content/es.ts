@@ -150,8 +150,8 @@ export const es = {
     caption: "Video con sonido",
     soundOn: "Activar sonido",
     soundOff: "Silenciar",
-    homeEyebrow: "Míralo en 30 segundos",
-    homeTitle: "Esto es lo que hacemos por tu negocio.",
+    homeEyebrow: "Míralo en 36 segundos, con sonido",
+    homeTitle: "Tu negocio pierde plata cada día. Mira cómo lo arreglamos.",
     service: { web: "Una web que vende, en menos de 30 segundos.", ai: "Conoce a tu recepcionista con IA.", systems: "Así se ve un negocio que trabaja solo." },
   },
   restaurant: {

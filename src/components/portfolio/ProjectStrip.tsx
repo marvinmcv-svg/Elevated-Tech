@@ -18,7 +18,7 @@ export function ProjectStrip({ keys, locale, dark = false }: { keys: readonly st
               href={`/${locale}/proyectos/${k}`}
               className={cn(
                 "group block w-full rounded-2xl p-2 text-left transition duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1",
-                dark ? "bg-white/[0.05] ring-1 ring-white/10 hover:bg-white/[0.08]" : "bg-white ring-1 ring-line hover:shadow-[0_24px_60px_-28px_rgb(10_15_12/0.35)]",
+                dark ? "bg-white/15 hover:bg-white/25" : "bg-white ring-1 ring-line hover:shadow-[0_24px_60px_-28px_rgb(10_15_12/0.35)]",
               )}
             >
               <span className="relative block h-36 overflow-hidden rounded-xl">
@@ -29,9 +29,9 @@ export function ProjectStrip({ keys, locale, dark = false }: { keys: readonly st
               <span className="flex items-start justify-between gap-2 px-2 pb-1.5 pt-3">
                 <span className="min-w-0">
                   <span className={cn("block truncate font-semibold tracking-tight", dark ? "text-white" : "text-ink")}>{p.name}</span>
-                  <span className={cn("block truncate text-xs", dark ? "text-white/55" : "text-muted")}>{p.type[locale]}</span>
+                  <span className={cn("block truncate text-xs", dark ? "text-white/85" : "text-muted")}>{p.type[locale]}</span>
                 </span>
-                <span className={cn("grid size-8 shrink-0 place-items-center rounded-full transition-colors", dark ? "bg-white/10 text-white group-hover:bg-brand group-hover:text-ink" : "bg-mist text-ink group-hover:bg-brand")}>
+                <span className={cn("grid size-8 shrink-0 place-items-center rounded-full transition-colors", dark ? "bg-white/20 text-white group-hover:bg-brand group-hover:text-ink" : "bg-mist text-ink group-hover:bg-brand")}>
                   <ArrowUpRight className="size-4" />
                 </span>
               </span>

@@ -16,9 +16,11 @@ import { Process } from "@/components/sections/Process";
 import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { SectionHeader, Eyebrow } from "@/components/ui/SectionHeader";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FilmSection } from "@/components/portfolio/FilmSection";
-import { ProjectThumb } from "@/components/portfolio/ProjectThumb";
+import { CaseList } from "@/components/sections/Cases";
+import { DealText, Leaks } from "@/components/sections/Leaks";
+import { ShapeField } from "@/components/motion/Shapes";
 import { LeadButton } from "@/components/ui/LeadButton";
 import { ArrowRight, ArrowUpRight, Check } from "@/components/ui/Icons";
 
@@ -35,6 +37,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const L = landing[locale];
   const needs = t.contact.form.needs;
   const home = `/${locale}`;
+  const caseProjects = L.cases.items.flatMap((c) => {
+    const p = projectByKey(c.key);
+    return p ? [{ key: p.key, name: p.name, url: p.url, type: p.type[locale], city: p.city, offline: p.offline }] : [];
+  });
 
   return (
     <>
@@ -44,34 +50,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       <FilmSection film="brand" copy={t.film} eyebrow={t.film.homeEyebrow} title={t.film.homeTitle} locale={locale} />
 
-      {/* The deal */}
-      <section className="relative bg-white py-24 sm:py-32">
-        <div className="container-x">
-          <Eyebrow>{L.deal.eyebrow}</Eyebrow>
-          <p data-reveal className="mt-8 max-w-5xl text-balance text-[clamp(1.75rem,4vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-ink">
-            {L.deal.text}
-          </p>
-        </div>
-      </section>
-
-      {/* Where the money leaks */}
-      <section className="relative bg-mist py-24 sm:py-32">
-        <div className="container-x">
-          <SectionHeader eyebrow={L.pains.eyebrow} title={L.pains.title} />
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
-            {L.pains.items.map((p) => (
-              <li key={p.n} data-reveal className="spotlight relative overflow-hidden rounded-[1.75rem] bg-white p-7 ring-1 ring-line sm:p-9">
-                <p className="text-[clamp(2.75rem,5vw,4rem)] font-semibold leading-none tracking-[-0.04em] text-ink tabular-nums">{p.n}</p>
-                <h3 className="mt-3 text-xl font-semibold tracking-tight text-ink">{p.t}</h3>
-                <p className="mt-3 leading-relaxed text-ink-soft">{p.d}</p>
-              </li>
-            ))}
-          </ul>
-          <p data-reveal className="mt-10 text-xl font-medium text-ink">
-            {L.pains.footer}
-          </p>
-        </div>
-      </section>
+      <DealText eyebrow={L.deal.eyebrow} text={L.deal.text} />
+      <Leaks copy={L.pains} locale={locale} />
 
       <Services copy={L.services} locale={locale} cta={{ label: L.servicesCta, href: `${home}/servicios` }} />
 
@@ -88,81 +68,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
           </div>
 
-          <ol className="mt-16 space-y-20 lg:space-y-28">
-            {L.cases.items.map((c, i) => {
-              const pr = projectByKey(c.key);
-              if (!pr) return null;
-              const flip = i % 2 === 1;
-              return (
-                <li key={c.key} className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-                  <div data-reveal className={cn("lg:sticky lg:top-28", flip && "lg:order-2")}>
-                    <Link
-                      href={`${home}/proyectos/${pr.key}`}
-                      className="group block overflow-hidden rounded-[2rem] bg-mist ring-1 ring-line transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1"
-                    >
-                      <div className="relative aspect-[16/11] transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.02]">
-                        <ProjectThumb project={pr} locale={locale} chrome={false} sizes="(min-width: 1024px) 50vw, 100vw" />
-                      </div>
-                    </Link>
-                  </div>
-                  <div className={cn(flip && "lg:order-1")}>
-                    <p data-reveal className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                      {String(i + 1).padStart(2, "0")} · {pr.type[locale]} · {pr.city}
-                    </p>
-                    <h3 data-reveal className="mt-3 text-[clamp(1.9rem,3.6vw,2.8rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
-                      {pr.name}
-                    </h3>
-                    <dl className="mt-8 space-y-6">
-                      <div data-reveal>
-                        <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{L.cases.problem}</dt>
-                        <dd className="mt-2 text-lg leading-relaxed text-ink-soft">{c.problem}</dd>
-                      </div>
-                      <div data-reveal>
-                        <dt className="font-mono text-xs uppercase tracking-[0.14em] text-brand-ink">{L.cases.fix}</dt>
-                        <dd className="mt-2 text-lg leading-relaxed text-ink">{c.fix}</dd>
-                      </div>
-                      <div data-reveal>
-                        <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{L.cases.how}</dt>
-                        <dd>
-                          <ol className="mt-3 space-y-2.5">
-                            {c.steps.map((s, k) => (
-                              <li key={s} className="flex gap-3 text-ink-soft">
-                                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand-100 font-mono text-[11px] font-semibold text-brand-deep">{k + 1}</span>
-                                <span className="leading-relaxed">{s}</span>
-                              </li>
-                            ))}
-                          </ol>
-                        </dd>
-                      </div>
-                      <div data-reveal className="rounded-[1.25rem] bg-brand-50 p-5 ring-1 ring-brand/30">
-                        <dt className="font-mono text-xs uppercase tracking-[0.14em] text-brand-ink">{L.cases.result}</dt>
-                        <dd className="mt-2 text-xl font-semibold leading-snug tracking-tight text-ink">{c.result}</dd>
-                      </div>
-                    </dl>
-                    <div data-reveal className="mt-8 flex flex-wrap gap-3">
-                      <Link href={`${home}/proyectos/${pr.key}`} className={buttonClasses("dark", "md")}>
-                        {L.cases.caseLink}
-                        <ArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
-                      </Link>
-                      {!pr.offline && (
-                        <a href={pr.url} target="_blank" rel="noopener" className={buttonClasses("ghost", "md")}>
-                          {t.projects.open}
-                          <ArrowUpRight className="size-4" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <CaseList copy={L.cases} projects={caseProjects} locale={locale} open={t.projects.open} />
         </div>
       </section>
 
       {/* The AI part */}
-      <section id="ia" className="on-dark grain relative isolate scroll-mt-20 overflow-hidden bg-night py-24 text-white sm:py-32">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
-        <div aria-hidden="true" className="absolute -right-40 top-0 -z-10 size-[40rem] rounded-full bg-brand/15 blur-[120px]" />
+      <section id="ia" className="on-dark relative isolate scroll-mt-20 overflow-hidden bg-[#1557ff] py-24 text-white sm:py-32">
+        <ShapeField a="#2f6bff" b="#ffd21f" c="#ff4f9a" />
         <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeader eyebrow={L.ai.eyebrow} title={L.ai.title} body={L.ai.body} dark />
@@ -172,15 +84,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </LeadButton>
             </div>
           </div>
-          <ul className="border-t border-white/10">
+          <ul className="space-y-3">
             {L.ai.items.map((a) => (
               <li key={a.name} data-reveal>
-                <a href={a.url} target="_blank" rel="noopener" className="group grid gap-1 border-b border-white/10 py-6 sm:grid-cols-[10rem_1fr_auto] sm:items-center sm:gap-6">
-                  <span className="text-xl font-semibold tracking-tight text-brand">{a.name}</span>
-                  <span className="text-white/75">
-                    {a.does} <span className="text-white/40">· {a.business}</span>
+                <a href={a.url} target="_blank" rel="noopener" className="group grid gap-1 rounded-[1.5rem] bg-white px-6 py-5 text-ink transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:-rotate-[0.6deg] sm:grid-cols-[8rem_1fr_auto] sm:items-center sm:gap-6">
+                  <span className="text-xl font-semibold tracking-tight text-[#1557ff]">{a.name}</span>
+                  <span className="text-ink-soft">
+                    {a.does} <span className="font-medium text-ink">· {a.business}</span>
                   </span>
-                  <ArrowUpRight className="hidden size-5 text-white/40 transition-transform duration-300 group-hover:rotate-45 group-hover:text-brand sm:block" />
+                  <ArrowUpRight className="hidden size-5 text-ink/50 transition-transform duration-300 group-hover:rotate-45 group-hover:text-[#1557ff] sm:block" />
                 </a>
               </li>
             ))}
@@ -193,14 +105,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="container-x">
           <SectionHeader eyebrow={L.offer.eyebrow} title={L.offer.title} body={L.offer.body} />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2">
-            {L.offer.guarantees.map((g) => (
-              <li key={g.t} data-reveal className="flex gap-5 rounded-[1.75rem] bg-mist p-7 ring-1 ring-line sm:p-8">
-                <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-ink">
+            {L.offer.guarantees.map((g, i) => (
+              <li key={g.t} data-reveal className="flex gap-5 rounded-[1.75rem] p-7 text-ink sm:p-8" style={{ background: ["#ffd21f", "#ff92c0", "#73dbff", "#62ef9b"][i % 4] }}>
+                <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-white">
                   <Check className="size-5" />
                 </span>
                 <div>
                   <h3 className="text-xl font-semibold tracking-tight text-ink">{g.t}</h3>
-                  <p className="mt-2 leading-relaxed text-ink-soft">{g.d}</p>
+                  <p className="mt-2 leading-relaxed text-ink/85">{g.d}</p>
                 </div>
               </li>
             ))}
@@ -218,26 +130,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   data-reveal
                   className={cn(
                     "relative flex flex-col rounded-[2rem] p-7 sm:p-9",
-                    featured ? "on-dark bg-night text-white shadow-[0_30px_80px_-40px_rgb(4_86_42/0.8)] ring-2 ring-brand" : "bg-white ring-1 ring-line",
+                    featured ? "on-dark bg-[#5b3df5] text-white shadow-[0_40px_80px_-40px_rgb(91_61_245/0.9)]" : "bg-white ring-1 ring-line",
                   )}
                 >
                   {p.badge && (
-                    <p className="absolute -top-3.5 left-7 rounded-full bg-brand px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink">{p.badge}</p>
+                    <p className="absolute -top-3.5 left-7 rounded-full bg-[#ffd21f] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink">{p.badge}</p>
                   )}
-                  <p className={cn("font-mono text-xs uppercase tracking-[0.14em]", featured ? "text-white/50" : "text-muted")}>{p.weeks}</p>
+                  <p className={cn("font-mono text-xs uppercase tracking-[0.14em]", featured ? "text-white/85" : "text-muted")}>{p.weeks}</p>
                   <h4 className="mt-3 text-3xl font-semibold tracking-tight">{p.name}</h4>
-                  <p className={cn("mt-2", featured ? "text-white/75" : "text-ink-soft")}>{p.promise}</p>
+                  <p className={cn("mt-2", featured ? "text-white/90" : "text-ink-soft")}>{p.promise}</p>
                   <p className="mt-6 text-5xl font-semibold tracking-[-0.04em] tabular-nums">{p.price}</p>
-                  <p className={cn("mt-4 text-sm leading-relaxed", featured ? "text-white/60" : "text-muted")}>{p.for}</p>
+                  <p className={cn("mt-4 text-sm leading-relaxed", featured ? "text-white/85" : "text-muted")}>{p.for}</p>
                   <ul className="mt-6 flex-1 space-y-3">
                     {p.highlights.map((h) => (
                       <li key={h} className="flex gap-3">
-                        <Check className={cn("mt-1 size-4 shrink-0", featured ? "text-brand" : "text-brand-ink")} />
-                        <span className={featured ? "text-white/85" : "text-ink-soft"}>{h}</span>
+                        <Check className={cn("mt-1 size-4 shrink-0", featured ? "text-[#ffd21f]" : "text-brand-ink")} />
+                        <span className={featured ? "text-white/95" : "text-ink-soft"}>{h}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className={cn("mt-6 rounded-xl px-4 py-3 text-sm font-medium", featured ? "bg-white/10 text-brand" : "bg-brand-50 text-brand-deep")}>+ {p.bonus}</p>
+                  <p className={cn("mt-6 rounded-xl px-4 py-3 text-sm font-medium", featured ? "bg-white text-[#3a1fd1]" : "bg-brand-50 text-brand-deep")}>+ {p.bonus}</p>
                   <div className="mt-7">
                     <LeadButton location={`home-package-${p.name}`} need={needs[0]} variant={featured ? "primary" : "dark"} size="lg" magnetic={false} className="w-full">
                       {L.offer.cta}
@@ -267,7 +179,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* Comparison */}
-      <section className="relative bg-mist py-24 sm:py-32">
+      <section className="relative bg-[#ffd21f] py-24 sm:py-32">
         <div className="container-x">
           <SectionHeader eyebrow={L.compare.eyebrow} title={L.compare.title} />
           <div data-reveal className="mt-12 overflow-x-auto rounded-[1.75rem] bg-white ring-1 ring-line">
@@ -281,7 +193,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     <th
                       key={c}
                       scope="col"
-                      className={cn("p-5 align-bottom text-sm font-semibold sm:p-6", i === L.compare.cols.length - 1 ? "bg-night text-brand" : "text-ink")}
+                      className={cn("p-5 align-bottom text-sm font-semibold sm:p-6", i === L.compare.cols.length - 1 ? "bg-[#5b3df5] text-white" : "text-ink")}
                     >
                       {c}
                     </th>
@@ -295,7 +207,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                       {label}
                     </th>
                     {cells.map((c, i) => (
-                      <td key={i} className={cn("p-5 text-[15px] sm:p-6", i === cells.length - 1 ? "bg-night font-semibold text-white" : "text-ink-soft")}>
+                      <td key={i} className={cn("p-5 text-[15px] sm:p-6", i === cells.length - 1 ? "bg-[#5b3df5] font-semibold text-white" : "text-ink-soft")}>
                         {c}
                       </td>
                     ))}
@@ -304,7 +216,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-sm text-muted">{L.compare.note}</p>
+          <p className="mt-4 text-sm text-ink/80">{L.compare.note}</p>
         </div>
       </section>
 
