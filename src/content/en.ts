@@ -96,7 +96,7 @@ export const en: Dictionary = {
   projects: {
     eyebrow: "Portfolio",
     title: "{n} live projects. Go in and try them.",
-    body: "Not mockups: real websites, apps and systems working today for schools, restaurants, companies and people. Tap any of them to open it live, right here.",
+    body: "Websites, apps and systems for schools, restaurants, companies and people. These aren't pictures: tap any of them, see the case and open it live.",
     countLabel: "projects online you can visit today",
     filterLabel: "Filter projects by type",
     live: "Live",

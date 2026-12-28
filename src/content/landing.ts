@@ -131,7 +131,7 @@ const es: Landing = {
   },
   services: {
     eyebrow: "Lo que construimos",
-    title: "Cinco formas de ganar más plata.",
+    title: "Ocho formas de ganar más plata.",
     body: "Webs que cierran ventas, tiendas sin comisiones, recepcionistas con IA que nunca duermen, apps que la gente usa y sistemas hechos a la medida de tu equipo. Elige por dónde empezar.",
   },
   servicesCta: "Ver todos los servicios",
@@ -385,7 +385,7 @@ const en: Landing = {
   },
   services: {
     eyebrow: "What we build",
-    title: "Five ways to make more money.",
+    title: "Eight ways to make more money.",
     body: "Websites that close, stores with no commission, AI receptionists that never sleep, apps people keep and systems built around your team. Pick where to start.",
   },
   servicesCta: "See every service",

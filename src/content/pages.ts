@@ -121,7 +121,7 @@ export const pages: Record<Locale, PagesCopy> = {
     serviceCases: {
       eyebrow: "Casos reales",
       title: "Proyectos en vivo donde aplicamos este servicio.",
-      body: "No son maquetas: son sitios y sistemas que hoy usan clientes reales. Entra a cada caso para ver el reto y cómo lo resolvimos.",
+      body: "Sitios y sistemas que puedes abrir y probar. Entra a cada caso para ver el reto y cómo lo resolvimos.",
       viewCase: "Ver caso",
       allProjects: "Ver todos los proyectos",
     },
@@ -228,7 +228,7 @@ export const pages: Record<Locale, PagesCopy> = {
     serviceCases: {
       eyebrow: "Real cases",
       title: "Live projects where we applied this service.",
-      body: "Not mockups: sites and systems real clients use today. Open each case to see the challenge and how we solved it.",
+      body: "Sites and systems you can open and try. Open each case to see the challenge and how we solved it.",
       viewCase: "View case",
       allProjects: "See all projects",
     },

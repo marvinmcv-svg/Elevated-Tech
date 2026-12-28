@@ -98,7 +98,7 @@ export const es = {
   projects: {
     eyebrow: "Portafolio",
     title: "{n} proyectos en vivo. Entra y pruébalos.",
-    body: "No son maquetas: son webs, apps y sistemas reales que hoy trabajan para colegios, restaurantes, empresas y personas. Toca cualquiera para abrirlo en vivo aquí mismo.",
+    body: "Webs, apps y sistemas para colegios, restaurantes, empresas y personas. No son imágenes: toca cualquiera, mira el caso y ábrelo en vivo.",
     countLabel: "proyectos en línea que puedes visitar hoy",
     filterLabel: "Filtrar proyectos por tipo",
     live: "En vivo",
