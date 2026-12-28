@@ -44,8 +44,14 @@ const VARIANTS = [
         locale: "es-BO",
       });
       const page = await ctx.newPage();
+      let status = 0;
+      page.on("response", (r) => {
+        if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) status = r.status();
+      });
       try {
         await page.goto(p.url, { waitUntil: "networkidle", timeout: 45000 }).catch(() => page.waitForLoadState("load"));
+        // A paused or broken site must not replace the good screenshot we already have.
+        if (status < 200 || status >= 400) throw new Error(`the site answered ${status || "nothing"}, keeping the existing image`);
         await page.waitForTimeout(3500); // intro animations, fonts, hero video poster
         await page.evaluate(() => window.scrollTo(0, 0));
         const png = await page.screenshot({ type: "png" });
