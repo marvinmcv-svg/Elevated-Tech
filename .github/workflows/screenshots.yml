@@ -1,7 +1,7 @@
 name: Project screenshots
 
 # Re-captures the real screenshots used as project thumbnails and case-study images.
-# Runs when the portfolio changes, or by hand: Actions → Project screenshots → Run workflow.
+# A push that changes the portfolio captures only projects without images. To refresh all, run by hand: Actions → Project screenshots → Run workflow.
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ on:
         default: ""
   push:
     paths:
-      - "src/content/portfolio.ts"
+      - "src/content/portfolio*.ts"
       - "scripts/screenshots.cjs"
       - ".github/workflows/screenshots.yml"
 
@@ -37,7 +37,7 @@ jobs:
           npm i playwright@1.48.2 sharp@0.33.5
           npx playwright install --with-deps chromium
       - name: Capture
-        run: NODE_PATH=/tmp/shot/node_modules node scripts/screenshots.cjs ${{ github.event.inputs.keys }}
+        run: NODE_PATH=/tmp/shot/node_modules node scripts/screenshots.cjs ${{ github.event_name == 'push' && '--missing' || github.event.inputs.keys }}
       - name: Commit screenshots
         run: |
           git config user.name "github-actions[bot]"

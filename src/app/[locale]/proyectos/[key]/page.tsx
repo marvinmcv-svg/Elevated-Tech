@@ -77,10 +77,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ loca
               <SplitText as="h1" text={project.name} className="mt-5 text-balance text-[clamp(2.6rem,6.4vw,5.2rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-ink" />
               <p data-reveal className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl sm:leading-relaxed">{project.solution[locale]}</p>
               <div data-reveal className="mt-8 flex flex-wrap items-center gap-3">
-                {project.embed && <PreviewButton projectKey={project.key} label={c.viewLive} />}
-                <a href={project.url} target="_blank" rel="noopener noreferrer" className={buttonClasses(project.embed ? "ghost" : "dark", "lg")}>
-                  {c.visit} <ArrowUpRight className="size-4" />
-                </a>
+                {project.embed && !project.offline && <PreviewButton projectKey={project.key} label={c.viewLive} />}
+                {!project.offline && (
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" className={buttonClasses(project.embed ? "ghost" : "dark", "lg")}>
+                    {c.visit} <ArrowUpRight className="size-4" />
+                  </a>
+                )}
               </div>
             </div>
             <dl data-reveal className="grid grid-cols-2 gap-x-6 gap-y-5 rounded-3xl border border-line bg-white/70 p-6 backdrop-blur">
@@ -96,10 +98,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ loca
                 <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{c.type}</dt>
                 <dd className="mt-1 font-medium text-ink">{project.type[locale]}</dd>
               </div>
-              <div className="col-span-2">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">URL</dt>
-                <dd className="mt-1 truncate font-mono text-sm text-ink">{hostOf(project.url)}</dd>
-              </div>
+              {!project.offline && (
+                <div className="col-span-2">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">URL</dt>
+                  <dd className="mt-1 truncate font-mono text-sm text-ink">{hostOf(project.url)}</dd>
+                </div>
+              )}
             </dl>
           </div>
         </div>

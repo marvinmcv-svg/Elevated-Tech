@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getDictionary } from "@/content";
+import { LOGO_MARK } from "@/components/ui/Logo";
 import { isLocale } from "@/lib/i18n";
 
 export const size = { width: 1200, height: 630 };
@@ -18,7 +19,7 @@ export default async function OG({ params }: { params: Promise<{ locale: string 
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#ffffff", position: "relative" }}>
         <div style={{ position: "absolute", right: -160, top: -120, width: 620, height: 620, borderRadius: 9999, background: "radial-gradient(circle at 35% 30%, #c8ffdd 0%, #19e36b 35%, #067a37 70%, #04391c 100%)" }} />
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 34, fontWeight: 700, color: "#0a0f0c" }}>
-          <div style={{ width: 52, height: 52, borderRadius: 14, background: "#0a0f0c", color: "#19e36b", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30 }}>⌃</div>
+          <svg width="60" height="60" viewBox="0 0 100 100"><path fill="#0a0f0c" d={LOGO_MARK} /></svg>
           Elevated Tech
         </div>
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 760 }}>

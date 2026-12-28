@@ -53,6 +53,7 @@ export function ProjectCard({
               sizes={feature ? "(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"}
             />
           </div>
+          {!project.offline && (
           <span className="pointer-events-none absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm backdrop-blur">
             <span className="relative flex size-1.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75 motion-reduce:animate-none" />
@@ -60,6 +61,7 @@ export function ProjectCard({
             </span>
             {copy.live}
           </span>
+          )}
           <span className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex translate-y-3 items-center justify-center opacity-0 transition duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-hover:opacity-100">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white shadow-lg">
               {caseLabel} <ArrowRight className="size-4" />
@@ -94,6 +96,7 @@ export function ProjectCard({
               {caseLabel}
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
+            {!project.offline && (
             <a
               href={project.url}
               target="_blank"
@@ -102,9 +105,10 @@ export function ProjectCard({
               className="relative z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[11px] text-muted ring-1 ring-inset ring-line transition hover:text-ink hover:ring-ink/30"
               aria-label={`${copy.modal.openNew}: ${project.name}`}
             >
-              {project.url.replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(".vercel.app", "")}
+              {project.url.replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/\.(marvinmcv\.workers|pages)\.dev$|\.vercel\.app$/, "")}
               <ArrowUpRight className="size-3.5" />
             </a>
+            )}
           </div>
         </div>
       </article>

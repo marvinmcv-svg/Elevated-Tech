@@ -1,4 +1,5 @@
 import type { Dictionary } from "./es";
+import { liveCount } from "./portfolio";
 
 /** English copy. Same structure as es.ts. */
 export const en: Dictionary = {
@@ -82,7 +83,7 @@ export const en: Dictionary = {
   },
   stats: [
     { value: 3, suffix: "", label: "Bolivian cities we already serve" },
-    { value: 17, suffix: "", label: "live projects you can visit" },
+    { value: liveCount, suffix: "", label: "live projects you can visit" },
     { value: 6, prefix: "2–", suffix: " wks", label: "typical delivery time" },
     { value: 100, suffix: "%", label: "of the code and design is yours" },
   ],
@@ -95,7 +96,7 @@ export const en: Dictionary = {
   projects: {
     eyebrow: "Portfolio",
     title: "{n} live projects. Go in and try them.",
-    body: "Not mockups: real websites, apps and systems working today for schools, restaurants, companies and people. Tap any of them to open it live, right here.",
+    body: "Websites, apps and systems for schools, restaurants, companies and people. These aren't pictures: tap any of them, see the case and open it live.",
     countLabel: "projects online you can visit today",
     filterLabel: "Filter projects by type",
     live: "Live",
@@ -125,9 +126,8 @@ export const en: Dictionary = {
   schools: {
     eyebrow: "Featured · Schools",
     title: "A whole school, on autopilot.",
-    body: "For Santa Cruz Cooperative School we built the entire ecosystem: student information system, Student OS for behavior and support, admissions website and uniform store. See what it solves in 25 seconds.",
+    body: "For Santa Cruz Cooperative School we built the entire ecosystem: student information system, Student OS for behavior and support, admissions website and uniform store. See what it solves in under 30 seconds.",
     cta: "Book a call for your school",
-    filmCaption: "25 s film · no sound",
     pains: [
       { pain: "Twelve tabs to log one tardy", fix: "A referral in two taps, with the SIS's own codes" },
       { pain: "Alerts nobody can explain", fix: "Early warning that tells you why" },
@@ -145,6 +145,12 @@ export const en: Dictionary = {
     play: "Play video",
     pause: "Pause video",
     chapters: "Video chapters",
+    caption: "Film with sound",
+    soundOn: "Sound on",
+    soundOff: "Mute",
+    homeEyebrow: "Watch it in 30 seconds",
+    homeTitle: "This is what we do for your business.",
+    service: { web: "A website that sells, in under 30 seconds.", ai: "Meet your AI receptionist.", systems: "What a business that runs itself looks like." },
   },
   restaurant: {
     eyebrow: "Featured · Restaurants",
@@ -158,7 +164,6 @@ export const en: Dictionary = {
       { title: "Daily close on WhatsApp", body: "Each day's sales, voids and cash, without being at the restaurant." },
     ],
     cta: "Book a free call",
-    filmCaption: "25 s film · no sound",
     projectsTitle: "Restaurant projects, live",
     projectsHint: "Tap one to open it right here",
     closing: {

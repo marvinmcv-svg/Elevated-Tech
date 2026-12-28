@@ -6,6 +6,8 @@
  * the featured sections and El-IAs all read from this file.
  */
 
+import { newProjects } from "./portfolio-new";
+import { recentProjects } from "./portfolio-recent";
 import shots from "./screenshots.json";
 
 type T = { es: string; en: string };
@@ -33,6 +35,8 @@ export type Project = {
   name: string;
   url: string;
   embed: boolean;
+  /** The live site does not answer right now: keep the case study, hide every link to the site. */
+  offline?: boolean;
   category: Category;
   type: T;
   city: string;
@@ -51,11 +55,12 @@ export const categories: Record<Category | "all", T> = {
   portfolios: { es: "Portafolios", en: "Portfolios" },
 };
 
-export const projects: Project[] = [
+/** Projects from the first portfolio pass. Newer ones live in portfolio-new.ts and portfolio-recent.ts. */
+const coreProjects: Project[] = [
   {
     key: "restobar-os",
     name: "RestoBar OS",
-    url: "https://restobar-os.vercel.app/",
+    url: "https://restobar-os.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Sistema POS · SaaS", en: "POS system · SaaS" },
@@ -85,7 +90,7 @@ export const projects: Project[] = [
   {
     key: "sccs-student-os",
     name: "SCCS Student OS",
-    url: "https://sccs-student-os.vercel.app/welcome",
+    url: "https://sccs-student-os.marvinmcv.workers.dev/welcome",
     embed: true,
     category: "schools",
     type: { es: "App web para colegios", en: "School web app" },
@@ -115,7 +120,7 @@ export const projects: Project[] = [
   {
     key: "helibol",
     name: "Helibol",
-    url: "https://helibol.vercel.app/es",
+    url: "https://helibol.marvinmcv.workers.dev/es",
     embed: true,
     category: "brands",
     type: { es: "Web corporativa", en: "Corporate website" },
@@ -145,7 +150,7 @@ export const projects: Project[] = [
   {
     key: "haras-la-alhambra",
     name: "Haras La Alhambra",
-    url: "https://haras-la-alhambra.vercel.app/",
+    url: "https://haras-la-alhambra.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Web de marca · Ecuestre", en: "Brand website · Equestrian" },
@@ -176,7 +181,7 @@ export const projects: Project[] = [
   {
     key: "don-corte-fino",
     name: "Don Corte Fino",
-    url: "https://new-don-corte-fino.vercel.app/en",
+    url: "https://new-don-corte-fino.marvinmcv.workers.dev/en",
     embed: true,
     category: "restaurants",
     type: { es: "E-commerce · Carnes premium", en: "E-commerce · Premium beef" },
@@ -206,7 +211,8 @@ export const projects: Project[] = [
   {
     key: "fogo-de-chao",
     name: "Fogo de Chão · Ventura Mall",
-    url: "https://fogo-de-chao-ventura-sur.vercel.app/es",
+    url: "https://fogo-de-chao-ventura-sur.marvinmcv.workers.dev/es",
+    offline: true,
     embed: true,
     category: "restaurants",
     type: { es: "Web de restaurante", en: "Restaurant website" },
@@ -236,7 +242,8 @@ export const projects: Project[] = [
   {
     key: "firu-walk",
     name: "FiruWalk",
-    url: "https://firu-walk.vercel.app/",
+    url: "https://firu-walk.marvinmcv.workers.dev/",
+    offline: true,
     embed: true,
     category: "apps",
     type: { es: "App de paseo de perros", en: "Dog-walking app" },
@@ -266,7 +273,7 @@ export const projects: Project[] = [
   {
     key: "sccs-website",
     name: "Santa Cruz Cooperative School",
-    url: "https://sccs-website-eight.vercel.app/",
+    url: "https://sccs-new.marvinmcv.workers.dev/",
     embed: true,
     category: "schools",
     type: { es: "Web de colegio", en: "School website" },
@@ -296,7 +303,7 @@ export const projects: Project[] = [
   {
     key: "spc",
     name: "SPC Impresores",
-    url: "https://spc-3-0.vercel.app/",
+    url: "https://spc-3-0.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Web industrial + recepcionista IA", en: "Industrial website + AI receptionist" },
@@ -326,7 +333,7 @@ export const projects: Project[] = [
   {
     key: "acs-calvert",
     name: "ACS Calvert",
-    url: "https://acs-calvert.vercel.app/en",
+    url: "https://acs-calvert.marvinmcv.workers.dev/en",
     embed: true,
     category: "schools",
     type: { es: "Web de colegio", en: "School website" },
@@ -356,7 +363,8 @@ export const projects: Project[] = [
   {
     key: "sccs-sis",
     name: "SCCS SIS",
-    url: "https://sccs-sis.vercel.app/?source=pwa",
+    url: "https://sccs-sis.marvinmcv.workers.dev/?source=pwa",
+    offline: true,
     embed: false,
     category: "schools",
     type: { es: "Sistema académico (SIS) · PWA", en: "Student information system · PWA" },
@@ -386,7 +394,8 @@ export const projects: Project[] = [
   {
     key: "sccs-store",
     name: "SCCS Store",
-    url: "https://sccs-store-app.vercel.app/",
+    url: "https://sccs-store-app.marvinmcv.workers.dev/",
+    offline: true,
     embed: false,
     category: "schools",
     type: { es: "Tienda en línea", en: "Online store" },
@@ -416,7 +425,7 @@ export const projects: Project[] = [
   {
     key: "fuerzaflow",
     name: "FuerzaFlow",
-    url: "https://fuerzaflow.vercel.app/",
+    url: "https://fuerzaflow.marvinmcv.workers.dev/",
     embed: true,
     category: "apps",
     type: { es: "App de entrenamiento", en: "Fitness app" },
@@ -446,7 +455,7 @@ export const projects: Project[] = [
   {
     key: "bloom",
     name: "Bloom",
-    url: "https://bloom-habits-two.vercel.app/",
+    url: "https://bloom-habits-two.marvinmcv.workers.dev/",
     embed: true,
     category: "apps",
     type: { es: "App de hábitos (iOS · Android · web)", en: "Habit app (iOS · Android · web)" },
@@ -477,6 +486,7 @@ export const projects: Project[] = [
     key: "fabrizio-19",
     name: "Fabrizio Saunero · No. 19",
     url: "https://fabrizio-saunero-2.vercel.app/",
+    offline: true,
     embed: true,
     category: "portfolios",
     type: { es: "Portafolio universitario", en: "College portfolio" },
@@ -507,7 +517,7 @@ export const projects: Project[] = [
   {
     key: "fabrizio",
     name: "Fabrizio Saunero",
-    url: "https://fabrizios.vercel.app/",
+    url: "https://fabrizios.marvinmcv.workers.dev/",
     embed: true,
     category: "portfolios",
     type: { es: "Portafolio universitario", en: "College portfolio" },
@@ -538,7 +548,7 @@ export const projects: Project[] = [
   {
     key: "iker-torrico",
     name: "Iker Torrico",
-    url: "https://ikertorrico-portfolio.vercel.app/",
+    url: "https://ikertorrico-portfolio.marvinmcv.workers.dev/",
     embed: true,
     category: "portfolios",
     type: { es: "Portafolio universitario", en: "College portfolio" },
@@ -568,37 +578,105 @@ export const projects: Project[] = [
   },
 ];
 
+/** Every project, newest first. */
+export const projects: Project[] = [...newProjects, ...recentProjects, ...coreProjects];
+
+/** How many of them can be opened today. */
+export const liveCount = projects.filter((p) => !p.offline).length;
+
+/** Projects whose site has its own AI assistant answering customers. */
+export const aiProjects = [
+  "pollos-kiky", "bubble-tea-house", "biguer", "varric-ads", "pollos-pampeno", "pollos-el-solar", "aviator", "pollo-brasil",
+  "burger-match", "el-arriero", "hot-burger", "caudilla", "tinto", "jardin-de-asia", "chalet-la-suisse", "pollos-campeon",
+  "wistupiku", "dyes-grill", "iri-cookies", "ame-coffee", "bolivia-fitness", "rosario-travel", "spc", "helibol", "haras-la-alhambra",
+];
+
 export const projectByKey = (key: string) => projects.find((p) => p.key === key);
 
-/** The narrated films (rendered with HyperFrames) for the featured sections. */
+/** The launch films (sources in films/launch). Chapter times come from the <film>.json that render.mjs writes. */
 export const films = {
-  schools: {
-    src: { es: "/media/films/schools-es.mp4", en: "/media/films/schools-en.mp4" },
-    poster: { es: "/media/films/schools-es.webp", en: "/media/films/schools-en.webp" },
-    duration: 25,
+  brand: {
+    src: { es: "/media/films/brand-es.mp4", en: "/media/films/brand-en.mp4" },
+    poster: { es: "/media/films/brand-es.webp", en: "/media/films/brand-en.webp" },
+    duration: 31.68,
     chapters: [
       { at: 0, label: { es: "El problema", en: "The problem" } },
-      { at: 5, label: { es: "Todo el alumno", en: "The whole student" } },
-      { at: 11, label: { es: "Dos toques", en: "Two taps" } },
-      { at: 16.2, label: { es: "Ecosistema", en: "Ecosystem" } },
-      { at: 20.8, label: { es: "Resultado", en: "Result" } },
+      { at: 4.14, label: { es: "Quiénes somos", en: "Who we are" } },
+      { at: 7.98, label: { es: "Webs y tiendas", en: "Websites and stores" } },
+      { at: 11.82, label: { es: "Recepcionista con IA", en: "AI receptionist" } },
+      { at: 15.66, label: { es: "Apps y sistemas", en: "Apps and systems" } },
+      { at: 19.5, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 23.34, label: { es: "La oferta", en: "The offer" } },
     ],
-    projects: ["sccs-student-os", "sccs-sis", "sccs-website", "sccs-store", "acs-calvert"],
+  },
+  web: {
+    src: { es: "/media/films/web-es.mp4", en: "/media/films/web-en.mp4" },
+    poster: { es: "/media/films/web-es.webp", en: "/media/films/web-en.webp" },
+    duration: 26.88,
+    chapters: [
+      { at: 0, label: { es: "El problema", en: "The problem" } },
+      { at: 4.14, label: { es: "Antes y después", en: "Before and after" } },
+      { at: 8.94, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 14.7, label: { es: "Las cuentas", en: "The math" } },
+      { at: 18.54, label: { es: "La oferta", en: "The offer" } },
+    ],
+  },
+  ai: {
+    src: { es: "/media/films/ai-es.mp4", en: "/media/films/ai-en.mp4" },
+    poster: { es: "/media/films/ai-es.webp", en: "/media/films/ai-en.webp" },
+    duration: 28.8,
+    chapters: [
+      { at: 0, label: { es: "El problema", en: "The problem" } },
+      { at: 5.1, label: { es: "Conoce a El-IAs", en: "Meet El-IAs" } },
+      { at: 8.94, label: { es: "Míralo trabajar", en: "Watch it work" } },
+      { at: 16.62, label: { es: "Cualquier idioma", en: "Any language" } },
+      { at: 20.46, label: { es: "Ya trabajan", en: "Already built" } },
+    ],
+  },
+  systems: {
+    src: { es: "/media/films/systems-es.mp4", en: "/media/films/systems-en.mp4" },
+    poster: { es: "/media/films/systems-es.webp", en: "/media/films/systems-en.webp" },
+    duration: 28.8,
+    chapters: [
+      { at: 0, label: { es: "El problema", en: "The problem" } },
+      { at: 4.14, label: { es: "Cómo funciona", en: "How it works" } },
+      { at: 10.86, label: { es: "Tu sistema", en: "Your system" } },
+      { at: 15.66, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 20.46, label: { es: "La oferta", en: "The offer" } },
+    ],
   },
   restaurants: {
     src: { es: "/media/films/restaurants-es.mp4", en: "/media/films/restaurants-en.mp4" },
     poster: { es: "/media/films/restaurants-es.webp", en: "/media/films/restaurants-en.webp" },
-    duration: 25,
+    duration: 31.68,
     chapters: [
-      { at: 0, label: { es: "El problema", en: "The problem" } },
-      { at: 5, label: { es: "Mesero", en: "Waiter" } },
-      { at: 10.8, label: { es: "Cocina", en: "Kitchen" } },
-      { at: 15.8, label: { es: "Cierre", en: "Daily close" } },
-      { at: 20.6, label: { es: "Resultado", en: "Result" } },
+      { at: 0, label: { es: "Las cuentas", en: "The math" } },
+      { at: 4.14, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 7.98, label: { es: "La cocina", en: "The kitchen" } },
+      { at: 13.74, label: { es: "Míralo trabajar", en: "Watch it work" } },
+      { at: 19.5, label: { es: "El cierre", en: "Closing time" } },
+      { at: 23.34, label: { es: "La oferta", en: "The offer" } },
     ],
     projects: ["restobar-os", "fogo-de-chao", "don-corte-fino"],
   },
+  schools: {
+    src: { es: "/media/films/schools-es.mp4", en: "/media/films/schools-en.mp4" },
+    poster: { es: "/media/films/schools-es.webp", en: "/media/films/schools-en.webp" },
+    duration: 27.84,
+    chapters: [
+      { at: 0, label: { es: "El problema", en: "The problem" } },
+      { at: 4.14, label: { es: "Un reporte", en: "One report" } },
+      { at: 9.9, label: { es: "Alertas", en: "Alerts" } },
+      { at: 14.7, label: { es: "Trabajo real", en: "Real work" } },
+      { at: 19.5, label: { es: "La oferta", en: "The offer" } },
+    ],
+    projects: ["sccs-student-os", "sccs-sis", "sccs-website", "sccs-store", "acs-calvert"],
+  },
 } as const;
+export type FilmKey = keyof typeof films;
+
+/** Which film opens each service page. */
+export const serviceFilm: Partial<Record<string, "web" | "ai" | "systems">> = { web: "web", ux: "web", ai: "ai", automation: "systems", apps: "systems", systems: "systems" };
 
 /* ───────────── Real screenshots (captured by scripts/screenshots.cjs) ───────────── */
 const shotIndex = shots as Record<string, string[] | undefined>;

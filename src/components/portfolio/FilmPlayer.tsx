@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { events, track } from "@/lib/analytics";
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/ui";
-import { Pause, Play } from "@/components/ui/Icons";
+import { Pause, Play, Sound, SoundOff } from "@/components/ui/Icons";
 
 type Chapter = { at: number; label: { es: string; en: string } };
 type Film = {
@@ -16,9 +16,9 @@ type Film = {
 };
 
 /**
- * Plays a HyperFrames film (rendered MP4, no sound) like a product demo:
- * autoplays muted while on screen, pauses off screen, chapter chips you can jump to,
- * and a progress bar per chapter. Reduced motion: never autoplays.
+ * Plays one of the launch films like a product demo: autoplays muted while on screen, pauses off
+ * screen, chapter chips you can jump to, and a progress bar per chapter. The first tap on the sound
+ * button restarts the film with its soundtrack. Reduced motion: never autoplays.
  */
 export function FilmPlayer({
   film,
@@ -31,7 +31,7 @@ export function FilmPlayer({
   film: Film;
   locale: Locale;
   id: string;
-  labels: { play: string; pause: string; chapters: string; caption: string };
+  labels: { play: string; pause: string; chapters: string; caption: string; soundOn: string; soundOff: string };
   dark?: boolean;
   className?: string;
 }) {
@@ -40,7 +40,9 @@ export function FilmPlayer({
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);
+  const [muted, setMuted] = useState(true);
   const tracked = useRef(false);
+  const heard = useRef(false);
 
   // Autoplay while visible.
   useEffect(() => {
@@ -83,6 +85,22 @@ export function FilmPlayer({
     }
   };
 
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+    if (v.muted) return;
+    if (!heard.current) {
+      heard.current = true;
+      v.currentTime = 0;
+      setT(0);
+      track(events.filmSound, { film: id });
+    }
+    userPaused.current = false;
+    v.play().catch(() => {});
+  };
+
   const seek = (at: number) => {
     const v = videoRef.current;
     if (!v) return;
@@ -119,7 +137,6 @@ export function FilmPlayer({
           onTimeUpdate={(e) => !playing && setT(e.currentTarget.currentTime)}
         >
           <source src={film.src[locale]} type="video/mp4" />
-          <source src={film.src[locale].replace(".mp4", ".webm")} type="video/webm" />
         </video>
         {/* play / pause */}
         <button
@@ -136,6 +153,16 @@ export function FilmPlayer({
             {playing ? <Pause className="size-6" /> : <Play className="size-6 translate-x-0.5" />}
           </span>
         </button>
+        {/* sound */}
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-controls={id}
+          className="absolute bottom-3 left-3 z-10 inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-brand text-ink sm:px-4 text-sm font-semibold shadow-[0_10px_40px_rgb(0_0_0/0.5)] transition-transform duration-300 hover:scale-105 sm:bottom-5 sm:left-5"
+        >
+          {muted ? <SoundOff className="size-[18px]" /> : <Sound className="size-[18px]" />}
+          <span className="sr-only sm:not-sr-only">{muted ? labels.soundOn : labels.soundOff}</span>
+        </button>
         <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-night/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/80 backdrop-blur sm:left-4 sm:top-4">
           <span className={cn("size-1.5 rounded-full", playing ? "animate-pulse bg-brand" : "bg-white/50")} />
           {labels.caption}
@@ -143,23 +170,23 @@ export function FilmPlayer({
       </div>
 
       {/* chapters */}
-      <ol aria-label={labels.chapters} className="mt-4 grid grid-cols-5 gap-1.5 sm:gap-2">
+      <ol aria-label={labels.chapters} className="mt-4 grid gap-1.5 sm:gap-2" style={{ gridTemplateColumns: `repeat(${chapters.length}, minmax(0, 1fr))` }}>
         {chapters.map((c, i) => {
           const end = chapters[i + 1]?.at ?? film.duration;
           const p = Math.min(1, Math.max(0, (t - c.at) / (end - c.at)));
           return (
             <li key={c.at}>
-              <button type="button" onClick={() => seek(c.at)} className="group/ch w-full text-left" aria-current={i === active ? "step" : undefined}>
+              <button type="button" onClick={() => seek(c.at)} className="group/ch w-full py-1.5 text-left" aria-label={c.label[locale]} aria-current={i === active ? "step" : undefined}>
                 <span className={cn("block h-1 overflow-hidden rounded-full", dark ? "bg-white/15" : "bg-ink/10")}>
                   <span className="block h-full origin-left rounded-full bg-brand" style={{ transform: `scaleX(${i < active ? 1 : i === active ? p : 0})` }} />
                 </span>
                 <span
                   className={cn(
-                    "mt-2 block truncate text-[11px] font-medium transition-colors sm:text-xs",
+                    "mt-2 hidden truncate text-xs font-medium transition-colors sm:block",
                     i === active ? (dark ? "text-white" : "text-ink") : dark ? "text-white/45 group-hover/ch:text-white/80" : "text-muted group-hover/ch:text-ink",
                   )}
                 >
-                  <span className="hidden font-mono sm:inline">{String(i + 1).padStart(2, "0")} · </span>
+                  <span className="hidden font-mono xl:inline">{String(i + 1).padStart(2, "0")} · </span>
                   {c.label[locale]}
                 </span>
               </button>
@@ -167,6 +194,7 @@ export function FilmPlayer({
           );
         })}
       </ol>
+      <p className={cn("mt-1 text-sm font-medium sm:hidden", dark ? "text-white" : "text-ink")}>{chapters[active].label[locale]}</p>
     </div>
   );
 }

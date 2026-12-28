@@ -6,13 +6,16 @@ import { isLocale, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { pages, serviceCases } from "@/content/pages";
-import { projectByKey, type Project } from "@/content/portfolio";
+import { projectByKey, serviceFilm, type Project } from "@/content/portfolio";
+import { ServiceScene } from "@/components/services/ServiceScene";
+import { isLightText, serviceVars } from "@/content/service-colors";
 import { Process } from "@/components/sections/Process";
+import { FilmSection } from "@/components/portfolio/FilmSection";
 import { ProjectCard } from "@/components/portfolio/Portfolio";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { LeadButton } from "@/components/ui/LeadButton";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
-import { SectionHeader, Eyebrow } from "@/components/ui/SectionHeader";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SplitText } from "@/components/ui/SplitText";
 import { ArrowRight, ArrowUpRight, Check, Plus, ServiceIcon, WhatsApp } from "@/components/ui/Icons";
 import { buttonClasses, cn } from "@/lib/ui";
@@ -41,6 +44,8 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
   const need = t.contact.form.needs[service.need];
   const home = `/${locale}`;
   const p = pages[locale];
+  const light = isLightText(service.key);
+  const film = serviceFilm[service.key];
   const cases = serviceCases[service.key].map(projectByKey).filter((x): x is Project => !!x);
   const waMessage = `${t.contact.message.greeting} ${locale === "es" ? "Me interesa" : "I'm interested in"}: ${c.title}.`;
 
@@ -74,56 +79,53 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
   ];
 
   return (
-    <>
-        {/* ───────────── Hero ───────────── */}
-        <section id="top" className="relative isolate overflow-hidden bg-white pb-20 pt-28 sm:pb-28 lg:pt-36">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_70%_60%_at_70%_30%,black,transparent_75%)]" />
-          <div aria-hidden="true" className="absolute -right-40 top-0 -z-10 size-[40rem] rounded-full bg-brand/20 blur-[120px]" />
-          <div className="container-x grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
-            <div>
-              <Breadcrumbs crumbs={[[ui.breadcrumbHome, home], [ui.allServices, `${home}/servicios`], [c.title, ""]]} />
-              <Eyebrow>{c.hero.eyebrow}</Eyebrow>
+    <div style={serviceVars(service.key)}>
+        {/* ───────────── Hero: the service's own colour and motion graphic ───────────── */}
+        <section id="top" className="relative bg-white px-3 pb-16 pt-20 sm:px-5 sm:pb-24 lg:pt-24">
+          <div className={cn("relative grid overflow-hidden rounded-[2rem] bg-[var(--sv)] text-[var(--sv-fg)] lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1.05fr_0.95fr] lg:rounded-[2.5rem]", light && "on-dark")}>
+            <div className="relative z-10 flex flex-col justify-center p-6 pt-8 sm:p-10 lg:p-14 xl:pl-20">
+              <Breadcrumbs crumbs={[[ui.breadcrumbHome, home], [ui.allServices, `${home}/servicios`], [c.title, ""]]} className="[&_*]:!text-[var(--sv-fg)]" />
               <SplitText
                 as="h1"
                 text={c.hero.title}
-                className="mt-5 max-w-[22ch] text-balance text-[clamp(2.3rem,5.2vw,4.4rem)] font-semibold leading-[1] tracking-[-0.045em] text-ink"
+                className="max-w-[20ch] text-balance text-[clamp(2.2rem,4.3vw,4.1rem)] font-semibold leading-[1] tracking-[-0.045em]"
               />
-              <p data-reveal className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl sm:leading-relaxed">
+              <p data-reveal className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed">
                 {c.hero.lead}
               </p>
-              <div data-reveal className="mt-9 flex flex-wrap items-center gap-3">
-                <LeadButton location={`service-${service.key}-hero`} need={need} size="lg">
+              <div data-reveal className="mt-8 flex flex-wrap items-center gap-3">
+                <LeadButton location={`service-${service.key}-hero`} need={need} size="lg" variant={light ? "light" : "dark"}>
                   {c.hero.primary}
                 </LeadButton>
-                <WhatsAppLink location={`service-${service.key}-hero`} message={waMessage} className={buttonClasses("ghost", "lg")}>
-                  <WhatsApp className="size-5 text-[#25D366]" />
+                <WhatsAppLink
+                  location={`service-${service.key}-hero`}
+                  message={waMessage}
+                  className="inline-flex h-14 items-center gap-2 rounded-full px-6 font-medium ring-2 ring-inset ring-[var(--sv-fg)] transition-colors hover:bg-[var(--sv-fg)] hover:text-[var(--sv)]"
+                >
+                  <WhatsApp className="size-5" />
                   {ui.whatsapp}
                 </WhatsAppLink>
               </div>
             </div>
+            <div className="relative h-[22rem] sm:h-[30rem] lg:h-auto">
+              <ServiceScene kind={service.key} locale={locale} eager />
+            </div>
+          </div>
 
-            {/* Visual: icon + outcome + who it's for */}
-            <aside data-reveal className="relative">
-              <div className="relative overflow-hidden rounded-[2rem] bg-night p-7 text-white shadow-[0_40px_80px_-30px_rgb(4_57_28/0.6)] sm:p-9">
-                <div aria-hidden="true" className="absolute -right-16 -top-16 size-64 rounded-full bg-brand/30 blur-3xl" />
-                <div aria-hidden="true" className="absolute inset-0 bg-grid-dark opacity-60" />
-                <div className="relative">
-                  <span className="grid size-16 place-items-center rounded-2xl bg-brand text-ink shadow-[0_16px_40px_-12px_rgb(25_227_107/0.9)]">
-                    <ServiceIcon name={service.key} className="size-7" />
-                  </span>
-                  <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-brand">{c.outcome}</p>
-                  <p className="mt-2 text-2xl font-semibold leading-tight tracking-tight">{c.short}</p>
-                  <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">{c.idealFor.title}</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {c.idealFor.items.map((x) => (
-                      <li key={x} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[13px] text-white/80">{x}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </aside>
+          <div data-reveal className="container-x mt-10 grid gap-5 sm:mt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <p className="max-w-xl text-balance text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">{c.short}</p>
+            <div>
+              <h2 className="text-base font-semibold text-ink">{c.idealFor.title}</h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {c.idealFor.items.map((x) => (
+                  <li key={x} className="rounded-full bg-[var(--sv)] px-4 py-2 text-[15px] font-medium text-[var(--sv-fg)]">{x}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
+
+        {film && <FilmSection film={film} copy={t.film} eyebrow={c.title} title={t.film.service[film]} locale={locale} />}
 
         {/* ───────────── The cost of waiting ───────────── */}
         <section className="relative bg-mist py-24 sm:py-28">
@@ -132,8 +134,8 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
             <ol className="mt-14 grid gap-4 md:grid-cols-3">
               {c.costOfWaiting.items.map((item, i) => (
                 <li key={item.title} data-reveal className="relative overflow-hidden rounded-3xl border border-line bg-white p-7">
-                  <span className="grid size-10 place-items-center rounded-full bg-[#fef3c7] font-mono text-sm text-[#b45309]">
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="grid size-10 place-items-center rounded-full bg-[var(--sv)] text-sm font-semibold text-[var(--sv-fg)]">
+                    {i + 1}
                   </span>
                   <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">{item.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{item.body}</p>
@@ -149,8 +151,8 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
             <SectionHeader eyebrow={c.hero.eyebrow} title={c.offer.title} body={c.offer.body} />
             <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
               {c.offer.items.map((f) => (
-                <li key={f.title} data-reveal className="spotlight group bg-white p-7 transition-colors duration-500 hover:bg-brand-50/40">
-                  <span className="grid size-9 place-items-center rounded-full bg-brand-100 text-brand-ink transition-colors duration-500 group-hover:bg-brand group-hover:text-ink">
+                <li key={f.title} data-reveal className="spotlight group bg-white p-7 transition-colors duration-500 hover:bg-mist">
+                  <span className="grid size-9 place-items-center rounded-full bg-[var(--sv)] text-[var(--sv-fg)]">
                     <Check className="size-4" />
                   </span>
                   <h3 className="mt-6 text-lg font-semibold tracking-tight text-ink">{f.title}</h3>
@@ -162,25 +164,26 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         </section>
 
         {/* ───────────── Before / after ───────────── */}
-        <section className="on-dark relative overflow-hidden bg-night py-24 text-white sm:py-32">
-          <div aria-hidden="true" className="absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_70%_at_50%_0%,black,transparent_80%)]" />
-          <div className="container-x relative">
-            <SectionHeader dark eyebrow={c.hero.eyebrow} title={c.change.title} />
-            <div className="mt-14 overflow-hidden rounded-3xl border border-white/10">
-              <div className="hidden grid-cols-[1fr_auto_1fr] gap-6 border-b border-white/10 bg-white/[0.03] px-7 py-4 font-mono text-[11px] uppercase tracking-[0.14em] md:grid">
-                <span className="text-white/45">{ui.before}</span>
-                <span />
-                <span className="text-brand">{ui.after}</span>
-              </div>
-              <ul>
+        <section className="relative bg-white px-3 pb-24 sm:px-5 sm:pb-32">
+          <div className={cn("rounded-[2rem] bg-[var(--sv)] py-16 text-[var(--sv-fg)] sm:py-24 lg:rounded-[2.5rem]", light && "on-dark")}>
+            <div className="container-x">
+              <SplitText as="h2" text={c.change.title} className="max-w-3xl text-balance text-[clamp(2rem,4.6vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.035em]" />
+              <ul className="mt-12 grid gap-4 sm:mt-16">
                 {c.change.items.map((row) => (
-                  <li key={row.before} data-reveal className="grid gap-3 border-b border-white/10 px-7 py-6 last:border-b-0 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
-                    <p className="text-white/50 line-through decoration-white/25">{row.before}</p>
-                    <ArrowRight className="hidden size-5 text-brand md:block" />
-                    <p className="flex items-start gap-2.5 text-lg font-medium text-white">
-                      <Check className="mt-1 size-4 shrink-0 text-brand" />
-                      {row.after}
-                    </p>
+                  <li key={row.before} data-reveal className="grid overflow-hidden rounded-3xl md:grid-cols-[1fr_1.15fr]">
+                    <div className="bg-ink/85 p-6 text-white sm:p-8">
+                      <p className="text-sm font-semibold text-white/70">{ui.before}</p>
+                      <p className="mt-2 text-pretty text-lg leading-snug">{row.before}</p>
+                    </div>
+                    <div className="bg-white p-6 text-ink sm:p-8">
+                      <p className="text-sm font-semibold text-muted">{ui.after}</p>
+                      <p className="mt-2 flex items-start gap-3 text-pretty text-xl font-semibold leading-snug tracking-tight">
+                        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--sv)] text-[var(--sv-fg)]">
+                          <Check className="size-4" />
+                        </span>
+                        {row.after}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -224,7 +227,7 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
                 <details key={item.q} data-reveal className="faq group border-b border-line" open={i === 0}>
                   <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-left text-lg font-medium text-ink transition-colors hover:text-brand-ink sm:text-xl">
                     {item.q}
-                    <span className="faq-icon grid size-9 shrink-0 place-items-center rounded-full bg-mist text-ink transition-transform duration-500 group-open:bg-brand">
+                    <span className="faq-icon grid size-9 shrink-0 place-items-center rounded-full bg-mist text-ink transition-transform duration-500 group-open:bg-[var(--sv)] group-open:text-[var(--sv-fg)]">
                       <Plus className="size-4" />
                     </span>
                   </summary>
@@ -240,16 +243,15 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         {/* ───────────── Final CTA ───────────── */}
         <section className="relative bg-white pb-24 sm:pb-32">
           <div className="container-x">
-            <div data-reveal className="relative overflow-hidden rounded-[2rem] bg-brand px-7 py-14 text-ink sm:px-14 sm:py-20">
-              <div aria-hidden="true" className="absolute -right-24 -top-24 size-80 rounded-full bg-white/30 blur-3xl" />
+            <div data-reveal className="relative overflow-hidden rounded-[2rem] bg-[var(--sv)] px-7 py-14 text-[var(--sv-fg)] sm:px-14 sm:py-20">
               <div className="relative max-w-3xl">
                 <h2 className="text-balance text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]">{c.cta.title}</h2>
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/75">{c.cta.body}</p>
+                <p className="mt-5 max-w-2xl text-lg leading-relaxed">{c.cta.body}</p>
                 <div className="mt-9 flex flex-wrap gap-3">
-                  <LeadButton location={`service-${service.key}-cta`} need={need} variant="dark" size="lg">
+                  <LeadButton location={`service-${service.key}-cta`} need={need} variant={light ? "light" : "dark"} size="lg">
                     {c.hero.primary}
                   </LeadButton>
-                  <WhatsAppLink location={`service-${service.key}-cta`} message={waMessage} className={buttonClasses("light", "lg")}>
+                  <WhatsAppLink location={`service-${service.key}-cta`} message={waMessage} className={buttonClasses(light ? "dark" : "light", "lg")}>
                     <WhatsApp className="size-5 text-[#25D366]" />
                     {ui.whatsapp}
                   </WhatsAppLink>
@@ -262,21 +264,19 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         {/* ───────────── Other services ───────────── */}
         <section className="border-t border-line bg-white py-16">
           <div className="container-x">
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{ui.otherServices}</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">{ui.otherServices}</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {services
                 .filter((s) => s.slug !== slug)
                 .map((s) => (
-                  <li key={s.slug}>
+                  <li key={s.slug} style={serviceVars(s.key)}>
                     <Link
                       href={`/${locale}/servicios/${s.slug}`}
-                      className="group flex items-center gap-3 rounded-2xl border border-line p-4 transition-colors hover:border-brand/40 hover:bg-brand-50/50"
+                      className="group flex h-full items-center gap-3 rounded-2xl bg-[var(--sv)] p-4 text-[var(--sv-fg)] transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mist transition-colors group-hover:bg-brand">
-                        <ServiceIcon name={s.key} />
-                      </span>
-                      <span className="flex-1 text-[15px] font-medium text-ink">{s.copy[locale].title}</span>
-                      <ArrowUpRight className="size-4 text-muted transition-transform group-hover:rotate-45 group-hover:text-ink" />
+                      <ServiceIcon name={s.key} className="size-6 shrink-0" />
+                      <span className="flex-1 font-medium leading-snug">{s.copy[locale].title}</span>
+                      <ArrowUpRight className="size-5 shrink-0 transition-transform group-hover:rotate-45" />
                     </Link>
                   </li>
                 ))}
@@ -284,6 +284,6 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
           </div>
         </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    </>
+    </div>
   );
 }

@@ -8,9 +8,14 @@ out
 next-env.d.ts
 .vercel
 .DS_Store
-films/*/assets/
+films/launch/robot/
 films/out/
 
 # Playwright
 /test-results/
 /playwright-report/
+
+# Cloudflare
+.open-next
+.wrangler
+.dev.vars

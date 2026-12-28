@@ -120,7 +120,7 @@ export function PreviewProvider({
 
   const openPreview = useCallback((key: string, location: string) => {
     const p = projectByKey(key);
-    if (!p) return;
+    if (!p || p.offline) return;
     track(events.projectPreview, { project: key, location });
     // Sites that refuse to be framed open straight in a new tab.
     if (!p.embed) {

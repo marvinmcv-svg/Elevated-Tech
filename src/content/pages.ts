@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { aiProjects, liveCount, projects } from "./portfolio";
 import type { Service } from "./services";
 
 /**
@@ -59,7 +60,7 @@ export const pages: Record<Locale, PagesCopy> = {
       workEyebrow: "Trabajo reciente",
       workTitle: "Proyectos reales, funcionando hoy.",
       workBody: "Cada caso es una web, app o sistema en vivo. Entra, mira cómo lo resolvimos y pruébalo tú mismo.",
-      workCta: "Ver los 17 proyectos",
+      workCta: `Ver los ${projects.length} proyectos`,
       industriesEyebrow: "Soluciones por industria",
       industriesTitle: "Lo conocemos desde adentro.",
       industries: [
@@ -93,7 +94,7 @@ export const pages: Record<Locale, PagesCopy> = {
       meta: {
         title: "Proyectos y casos de éxito | Elevated Tech",
         description:
-          "17 proyectos en vivo: webs, apps y sistemas para colegios, restaurantes, marcas y personas en Bolivia. Mira el problema, la solución y pruébalos en vivo.",
+          `${liveCount} proyectos en vivo: webs, apps y sistemas para colegios, restaurantes, marcas y personas en Bolivia. Mira el problema, la solución y pruébalos en vivo.`,
       },
     },
     caseStudy: {
@@ -120,7 +121,7 @@ export const pages: Record<Locale, PagesCopy> = {
     serviceCases: {
       eyebrow: "Casos reales",
       title: "Proyectos en vivo donde aplicamos este servicio.",
-      body: "No son maquetas: son sitios y sistemas que hoy usan clientes reales. Entra a cada caso para ver el reto y cómo lo resolvimos.",
+      body: "Sitios y sistemas que puedes abrir y probar. Entra a cada caso para ver el reto y cómo lo resolvimos.",
       viewCase: "Ver caso",
       allProjects: "Ver todos los proyectos",
     },
@@ -166,7 +167,7 @@ export const pages: Record<Locale, PagesCopy> = {
       workEyebrow: "Recent work",
       workTitle: "Real projects, working today.",
       workBody: "Every case is a live website, app or system. Go in, see how we solved it and try it yourself.",
-      workCta: "See all 17 projects",
+      workCta: `See all ${projects.length} projects`,
       industriesEyebrow: "Solutions by industry",
       industriesTitle: "We know it from the inside.",
       industries: [
@@ -200,7 +201,7 @@ export const pages: Record<Locale, PagesCopy> = {
       meta: {
         title: "Projects and case studies | Elevated Tech",
         description:
-          "17 live projects: websites, apps and systems for schools, restaurants, brands and people in Bolivia. See the problem, the solution and try them live.",
+          `${liveCount} live projects: websites, apps and systems for schools, restaurants, brands and people in Bolivia. See the problem, the solution and try them live.`,
       },
     },
     caseStudy: {
@@ -227,7 +228,7 @@ export const pages: Record<Locale, PagesCopy> = {
     serviceCases: {
       eyebrow: "Real cases",
       title: "Live projects where we applied this service.",
-      body: "Not mockups: sites and systems real clients use today. Open each case to see the challenge and how we solved it.",
+      body: "Sites and systems you can open and try. Open each case to see the challenge and how we solved it.",
       viewCase: "View case",
       allProjects: "See all projects",
     },
@@ -274,19 +275,23 @@ export const pages: Record<Locale, PagesCopy> = {
  * Order matters: the first ones are the strongest examples.
  */
 export const serviceCases: Record<Service["key"], string[]> = {
-  web: ["don-corte-fino", "haras-la-alhambra", "fogo-de-chao", "sccs-website", "acs-calvert", "helibol"],
-  ai: ["spc", "helibol", "haras-la-alhambra"],
-  automation: ["restobar-os", "spc", "don-corte-fino", "sccs-store"],
-  apps: ["firu-walk", "bloom", "fuerzaflow", "sccs-sis"],
-  systems: ["restobar-os", "sccs-sis", "sccs-student-os", "sccs-store"],
-  ux: ["sccs-student-os", "firu-walk", "restobar-os", "bloom"],
-  content: ["fogo-de-chao", "fabrizio-19", "haras-la-alhambra", "fabrizio"],
-  social: ["iker-torrico", "fabrizio-19", "fabrizio"],
+  web: ["pollos-kiky", "chao-arquitectura", "clinica-rengel", "novafit", "el-arriero", "caudilla", "haras-la-alhambra", "don-corte-fino"],
+  ai: ["varric-ads", "pollos-kiky", "aviator", "tinto", "pollo-brasil", "spc", "helibol", "rosario-travel"],
+  automation: ["pollos-el-solar", "restobar-os", "biguer", "burger-match", "zapi-piza", "hot-burger", "spc"],
+  apps: ["bloom", "fuerzaflow", "firu-walk", "sccs-sis"],
+  systems: ["restobar-os", "sccs-student-os", "macororo", "sccs-sis", "sccs-store"],
+  ux: ["bubble-tea-house", "macororo", "aviator", "iri-cookies", "papu-smash", "sccs-student-os", "bloom"],
+  content: ["flow", "varric-ads", "papu-smash", "ame-coffee", "bubble-tea-house", "fogo-de-chao", "fabrizio"],
+  social: ["pollos-pampeno", "flow", "biguer", "iker-torrico", "fabrizio-19", "fabrizio"],
 };
 
 /** Services involved in a project (reverse of serviceCases). */
 export function servicesOf(projectKey: string): Service["key"][] {
-  return (Object.keys(serviceCases) as Service["key"][]).filter((k) => serviceCases[k].includes(projectKey));
+  const used = (Object.keys(serviceCases) as Service["key"][]).filter(
+    (k) => serviceCases[k].includes(projectKey) || (k === "ai" && aiProjects.includes(projectKey)),
+  );
+  // Every project here is, at the very least, a website.
+  return used.length ? used : ["web"];
 }
 
 /** Prefix a site path with the locale ("/proyectos" → "/es/proyectos"). Hashes and URLs pass through. */

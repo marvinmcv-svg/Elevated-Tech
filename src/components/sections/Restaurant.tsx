@@ -9,7 +9,7 @@ import { Check } from "@/components/ui/Icons";
 import { FilmPlayer } from "@/components/portfolio/FilmPlayer";
 import { ProjectStrip } from "@/components/portfolio/ProjectStrip";
 
-/** Featured case: restaurants (RestoBar OS + restaurant websites), explained by a HyperFrames film. */
+/** Featured case: restaurants (RestoBar OS + restaurant websites), explained by its launch film. */
 export function Restaurant({ copy, film, locale, need , crumbs }: { copy: Dictionary["restaurant"]; film: Dictionary["film"]; locale: Locale; need: string; crumbs?: [string, string][] }) {
   return (
     <section id="restaurantes" className={cn("on-dark grain relative isolate overflow-hidden bg-night pb-24 text-white sm:pb-32", crumbs ? "pt-28 lg:pt-36" : "pt-24 sm:pt-32")}>
@@ -29,7 +29,7 @@ export function Restaurant({ copy, film, locale, need , crumbs }: { copy: Dictio
         </div>
 
         <div data-reveal className="mt-12 sm:mt-16">
-          <FilmPlayer film={films.restaurants} locale={locale} id="film-restaurants" labels={{ ...film, caption: copy.filmCaption }} dark />
+          <FilmPlayer film={films.restaurants} locale={locale} id="film-restaurants" labels={film} dark />
         </div>
 
         <ul className="mt-14 grid gap-x-8 gap-y-7 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
