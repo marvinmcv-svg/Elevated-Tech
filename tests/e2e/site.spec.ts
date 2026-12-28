@@ -55,6 +55,16 @@ test.describe("no stuck loading states", () => {
     expect(opacity).toBe("1");
     await ctx.close();
   });
+
+  test("jumping down the home page shows the contact form right away", async ({ page }) => {
+    await page.goto("/es");
+    await page.waitForTimeout(1500);
+    await page.locator("#contacto").evaluate((el) => el.scrollIntoView());
+    await expect(page.locator("#contacto form")).toBeInViewport();
+    await expect
+      .poll(() => page.locator("#contacto [data-reveal]").last().evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 4000 })
+      .toBeGreaterThan(0.9);
+  });
 });
 
 test.describe("navigation", () => {
